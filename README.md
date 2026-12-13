@@ -12,3 +12,5 @@ Cập nhật dữ liệu: bấm **Admin** trên trang, đăng nhập bằng **t�
 Lần đầu: trong trình soạn thảo Apps Script chọn hàm `CAP_QUYEN_1_LAN` → Chạy → Cho phép (quyền kết nối tới trang chủ).
 
 Giao diện EN / VI / HT.
+
+Link đang dùng: https://script.google.com/macros/s/AKfycbzchwT4Wm9EmK0nDT3PeMwAzb5by8XmgtcSBB8y9l69LaJ24QtrHDMjMJLLrO_KvHWF3A/exec
