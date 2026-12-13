@@ -164,13 +164,21 @@ function parseRpt(buf){const wb=XLSX.read(buf,{type:"array"}),R=XLSX.utils.sheet
   const gd=Number(r[I.q])||0,bk=Number(r[I.q+1])||0,tt=r[I.q+2]===""?gd+bk:(Number(r[I.q+2])||0);cnt[g]++;
   out.push([g,wc,t(r,I.w),pc,t(r,I.n),t(r,I.u).split("|")[0].trim(),gd,bk,tt])}
  return{rows:out,date:date||new Date().toLocaleDateString("en-US"),cnt}}
-let PASS="";
+let PASS="",WHO="";
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+function adminOK(g,remember){PASS=g.key;WHO=g.name||g.user;if(remember&&g.token)LS.set("qlts_tk",g.token);adminUI()}
 function adminUI(){const a=$("admin");
- if(!PASS){a.innerHTML='<b>Admin login<small class="kr">Konekte admin · Đăng nhập admin</small></b><div class="row"><input type="password" id="apw" placeholder="Admin password / Modpas" autocomplete="current-password"><button id="alg">Login / Antre</button></div><div class="mu" id="ams">Enter password to import data. / Antre modpas la pou enpòte done.</div>';
-  const go=async()=>{const v=$("apw").value;$("ams").textContent="Checking… / Y ap verifye…";try{if(await call("checkAdmin",[v])){PASS=v;adminUI()}else $("ams").textContent="Wrong password / Move modpas"}catch(x){$("ams").textContent="Error / Erè: "+(x.message||x)}};
-  $("alg").onclick=go;$("apw").onkeydown=e=>{if(e.key==="Enter")go()};return}
- a.innerHTML='<b>Import stock data<small class="kr">Enpòte done stòk · Nhập dữ liệu</small></b><div class="mu">Choose the report file (.xls / .xlsx) for each warehouse; old data of that warehouse is fully replaced. / Chwazi fichye rapò a pou chak depo; ansyen done depo sa a ap ranplase nèt.</div>'+
+ if(!PASS){const tk=LS.get("qlts_tk");
+  a.innerHTML='<b>Admin login · NATCOM portal account<small class="kr">Dùng tài khoản trang chủ AssetHome · Konekte ak kont pòtay la</small></b><div class="row"><input id="apu" placeholder="Username / Tên đăng nhập" autocomplete="username" autocapitalize="off"><input type="password" id="apw" placeholder="Password / Mật khẩu" autocomplete="current-password"><button id="alg">Login / Antre</button></div><label class="mu" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="arm" checked style="min-height:0"> Remember on this device / Ghi nhớ trên máy này</label><div class="mu" id="ams">'+(tk?"Checking saved session… / Đang kiểm tra phiên đã lưu…":"Same account and password as the NATCOM portal. / Cùng tài khoản và mật khẩu với trang chủ.")+'</div>';
+  const go=async()=>{const u=$("apu").value.trim(),p=$("apw").value;if(!u||!p){$("ams").textContent="Enter username and password / Nhập tài khoản và mật khẩu";return}
+   $("ams").textContent="Checking… / Y ap verifye…";$("alg").disabled=true;
+   try{adminOK(await call("adminLogin",[u,p]),$("arm").checked)}catch(x){$("alg").disabled=false;$("ams").textContent="Error / Erè: "+(x.message||x)}};
+  $("alg").onclick=go;$("apw").onkeydown=e=>{if(e.key==="Enter")go()};
+  if(tk)call("adminResume",[tk]).then(g=>adminOK(g,true)).catch(x=>{if(/SESSION/.test(x.message||x))LS.set("qlts_tk",null);$("ams").textContent=/SESSION/.test(x.message||x)?"Session expired, please sign in again. / Phiên đã hết hạn, đăng nhập lại.":"Error / Erè: "+(x.message||x)});
+  return}
+ a.innerHTML='<div class="row" style="justify-content:space-between;margin:0"><b>Import stock data<small class="kr">Enpòte done stòk · Nhập dữ liệu</small></b><span class="mu">👤 '+esc(WHO)+' <button class="ghost" id="alo" style="min-height:32px;padding:4px 10px;margin-left:6px">Sign out / Đăng xuất</button></span></div><div class="mu">Choose the report file (.xls / .xlsx) for each warehouse; old data of that warehouse is fully replaced. / Chwazi fichye rapò a pou chak depo; ansyen done depo sa a ap ranplase nèt.</div>'+
   [["NEW","Depo NEW (serial)"],["NOC","Depo NOC (serial)"],["RPT","Branches + Recall ROT · Chi nhánh + Kho thu hồi (Bao_cao_ton_kho)"]].map(x=>`<div class="card" data-w="${x[0]}"><b>${x[1]}</b><div class="row"><input type="file" accept=".xls,.xlsx"><button disabled>Upload<small class="kr">Voye</small></button></div><div class="mu"></div></div>`).join("");
+ $("alo").onclick=()=>{PASS="";WHO="";LS.set("qlts_tk",null);adminUI()};
  a.querySelectorAll("[data-w]").forEach(box=>{const w=box.dataset.w,R=w==="RPT",fl=box.querySelector("input"),pb=box.querySelector("button"),ms=box.querySelector(".mu");let rows=null,date="";
   fl.onchange=async e=>{try{ms.textContent="Reading file… / Y ap li fichye a…";const p=(R?parseRpt:parse)(await e.target.files[0].arrayBuffer());rows=p.rows;date=p.date;if(!rows.length)throw Error("No valid rows / Pa gen liy valab");
    ms.textContent="Read / Li "+fmt(rows.length)+" rows / liy"+(R?" (Branches "+fmt(p.cnt.CN)+" · ROT "+fmt(p.cnt.ROT)+")":", "+fmt(new Set(rows.map(r=>r[0])).size)+" items / atik")+", date / dat "+date+". Click Upload. / Klike Voye.";pb.disabled=false}catch(x){rows=null;pb.disabled=true;ms.textContent="Error / Erè: "+x.message}};
@@ -178,6 +186,6 @@ function adminUI(){const a=$("admin");
    try{for(let i=0;i<rows.length||i===0;i+=N){ms.textContent="Uploading / Y ap voye "+Math.min(i+N,rows.length)+"/"+rows.length+"…";
      if(R)await call("saveReportChunk",[rows.slice(i,i+N),i===0,date,PASS]);else await call("saveChunk",[w,rows.slice(i,i+N),i===0,date,PASS])}
     ms.textContent="Done! Updated / Fini! Mete ajou "+fmt(rows.length)+" rows / liy.";if(R){RPT=null;if(isR())load()}else{delete cache[w];if(w===W)load()}}
-   catch(x){pb.disabled=false;ms.textContent="Upload error / Erè pandan voye a: "+(x.message||x)}}})}
+   catch(x){pb.disabled=false;ms.textContent="Upload error / Erè pandan voye a: "+(x.message||x);if(/hết hạn|fini/.test(x.message||"")){PASS="";setTimeout(adminUI,1500)}}}})}
 if(ISADMIN){$("admin").hidden=false;adminUI()}
 </script></body></html>

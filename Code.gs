@@ -8,14 +8,40 @@
 const SHEETS = { NEW: 'TonKho_NEW', NOC: 'TonKho_NOC' };
 const HEAD = ['Code', 'Name', 'Unit', 'Manufacturer', 'Serial', 'PartNumber', 'Qty'];
 
-// Mat khau admin de import file: luu o Cai dat du an > Thuoc tinh tap lenh, ten ADMIN_PASS
-// (chi kiem tra o may chu, khong nam trong ma nguon / GitHub). Chua dat thi khong ai import duoc.
-function checkAdmin(pass) {
-  const p = PropertiesService.getScriptProperties().getProperty('ADMIN_PASS') || '';
-  return !!p && String(pass || '') === p;
+// ADMIN = TAI KHOAN TRANG CHU ASSETHOME (dang nhap 1 lan, khong co mat khau rieng)
+// Duoc import khi: role admin, hoac tick "Duoc import du lieu" va co quyen app 'ma' (Tra cuu ton kho).
+const PORTAL_API = 'https://script.google.com/macros/s/AKfycbxckPvykXfmBZFyPcYOt0SL-CQGAUcwf8W2_VAT4l9aMD1oNZRhsk3xTeewobhVLGpu/exec';
+const PORTAL_APP = 'ma';
+
+function portal_(body) {
+  const r = UrlFetchApp.fetch(PORTAL_API, {
+    method: 'post', contentType: 'text/plain;charset=utf-8', payload: JSON.stringify(body),
+    muteHttpExceptions: true, followRedirects: true
+  });
+  try { return JSON.parse(r.getContentText()); } catch (e) { return { ok: false, error: 'Không kết nối được trang chủ / Pa ka konekte ak pòtay la' }; }
 }
-function needAdmin_(pass) {
-  if (!checkAdmin(pass)) throw new Error('Sai mật khẩu admin / Move modpas admin');
+function grant_(u, token) {
+  if (!u) throw new Error('Không đọc được tài khoản');
+  const apps = u.apps, allowed = u.role === 'admin' || apps === '*' || (Array.isArray(apps) && apps.indexOf(PORTAL_APP) > -1);
+  if (!(u.role === 'admin' || (u.canImport && allowed))) throw new Error('Tài khoản không có quyền import / Kont sa a pa ka enpòte');
+  const key = Utilities.getUuid();
+  CacheService.getScriptCache().put('adm_' + key, String(u.username), 21600); // 6 gio
+  return { key: key, token: token || '', user: u.username, name: u.name || u.username };
+}
+// Dang nhap bang tai khoan trang chu
+function adminLogin(username, password) {
+  const r = portal_({ action: 'login', username: String(username || ''), password: String(password || ''), dev: 'tracuukho' });
+  if (!r || !r.ok) throw new Error((r && r.error) || 'Sai tên đăng nhập hoặc mật khẩu');
+  return grant_(r.user, r.token);
+}
+// Tu dang nhap lai bang phien trang chu da nho tren may
+function adminResume(token) {
+  const r = portal_({ action: 'me', token: String(token || '') });
+  if (!r || !r.ok) throw new Error('SESSION');
+  return grant_(r.user, token);
+}
+function needAdmin_(key) {
+  if (!key || !CacheService.getScriptCache().get('adm_' + key)) throw new Error('Phiên admin hết hạn, hãy đăng nhập lại / Sesyon an fini');
 }
 
 function wh_(w) {
