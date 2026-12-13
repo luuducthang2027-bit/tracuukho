@@ -3,7 +3,8 @@
  * Nguoi dung: mo link /exec
  * Admin (import file): mo link /exec?admin=1
  * Du lieu nam o 2 tab: TonKho_NEW va TonKho_NOC
- * v8: them Chi nhanh + Kho thu hoi (tab TonKho_ChiNhanh) - xem cuoi file
+ * v9: giao dien chi con 2 muc: Tong kho + Chi nhanh, du lieu tu 1 file Bao_cao_ton_kho (tab TonKho_ChiNhanh)
+ *     Admin dang nhap bang tai khoan trang chu AssetHome. Cap quyen 1 lan: chay ham CAP_QUYEN_1_LAN.
  */
 const SHEETS = { NEW: 'TonKho_NEW', NOC: 'TonKho_NOC' };
 const HEAD = ['Code', 'Name', 'Unit', 'Manufacturer', 'Serial', 'PartNumber', 'Qty'];
@@ -39,6 +40,12 @@ function adminResume(token) {
   const r = portal_({ action: 'me', token: String(token || '') });
   if (!r || !r.ok) throw new Error('SESSION');
   return grant_(r.user, token);
+}
+// CHAY HAM NAY 1 LAN TRONG TRINH SOAN THAO (chon CAP_QUYEN_1_LAN > Chay > Cho phep)
+// de cap quyen ket noi toi trang chu AssetHome (UrlFetchApp).
+function CAP_QUYEN_1_LAN() {
+  const r = UrlFetchApp.fetch(PORTAL_API, { muteHttpExceptions: true });
+  Logger.log('Ket noi trang chu: HTTP ' + r.getResponseCode() + ' - OK, da cap quyen.');
 }
 function needAdmin_(key) {
   if (!key || !CacheService.getScriptCache().get('adm_' + key)) throw new Error('Phiên admin hết hạn, hãy đăng nhập lại / Sesyon an fini');
@@ -94,7 +101,7 @@ function getRows(w) {
   return sh.getRange(1, 1, sh.getLastRow(), 7).getValues();
 }
 
-function ver() { return 'v8'; }
+function ver() { return 'v9'; }
 
 /* =====================================================================
  * v8: CHI NHANH + KHO THU HOI (tu file Bao_cao_ton_kho_dd-mm-yyyy.xls)

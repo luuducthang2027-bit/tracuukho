@@ -1,191 +1,186 @@
 <!DOCTYPE html><html lang="en"><head><base target="_top"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{--or:#E28844;--or2:#c9651f;--or3:#fbe3cf;--bg:#fdf1e6;--card:#fff;--tx:#1f1a17;--mu:#7a6a5d;--bd:#f0d9c6;--ac:#d9711f;--soft:#fff3e8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.top{background:linear-gradient(135deg,#E28844 0%,#d9711f 55%,#c45a17 100%);color:#fff;padding:18px 0 64px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.06)}
-.top .in{max-width:980px;margin:0 auto;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:14px}.brand .lg{background:#fff;border-radius:12px;padding:10px 14px;display:flex;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-.brand .lg svg{width:104px;height:auto;display:block}
-.brand h1{font-size:20px;margin:0;line-height:1.2;font-weight:700;letter-spacing:.2px}.brand h1 .kr{color:#ffe7d3;font-size:13px;font-weight:400}
-#meta{color:#fff;opacity:.95;font-size:12.5px;margin-top:3px}
-.top .ghost{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.6)}
-.wrap{max-width:980px;margin:-48px auto 0;padding:0 16px 24px;position:relative}
-h2{font-size:19px;margin:4px 0}.mu{color:var(--mu);font-size:13px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:12px;box-shadow:0 2px 10px rgba(201,101,31,.06)}
-.panel{background:#fff;border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(120,60,10,.14)}
-input,button{font:inherit;border-radius:10px;border:1px solid var(--bd);padding:10px 12px;background:var(--card);color:var(--tx)}
-input:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(226,136,68,.2)}
-button{background:var(--or);color:#fff;border-color:var(--or);cursor:pointer;font-weight:600}button:hover{background:var(--or2)}button:disabled{opacity:.5;cursor:default}
-button.ghost{background:#fff;color:var(--ac);border-color:var(--or)}button.ghost:hover{background:var(--soft)}
-.sb{position:relative;display:flex;gap:8px;margin-top:12px}.sb input{flex:1;min-width:0;font-size:17px;padding:13px 14px 13px 44px;border:2px solid var(--or3);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23d9711f' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center}
-.sb button{padding:0 22px}
-#sg{position:absolute;top:100%;left:0;right:0;z-index:5;margin:4px 0 0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.15);max-height:60vh;overflow:auto}
-#sg li,.res{padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
-#sg li.on,#sg li:hover,.res:hover{background:var(--soft)}
-.nm{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.bg{white-space:nowrap;color:var(--ac);font-weight:700}
-.tot{margin:8px 0}.tot b{font-size:36px;color:var(--ac)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.row input{flex:1;min-width:140px}
-.tw{max-height:62vh;overflow:auto;border:1px solid var(--bd);border-radius:12px;background:#fff}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #f5e6d8;font-size:14px}
-th{position:sticky;top:0;background:#fff1e4;color:#7a3d0c;font-weight:600;z-index:1}td:first-child{color:var(--mu);width:52px}
-tbody tr:nth-child(even) td{background:#fffaf5}
-.kr{display:block;font-weight:400;font-size:11.5px;opacity:.85}
-input{font-size:16px}button{min-height:44px;-webkit-tap-highlight-color:transparent}td{word-break:break-all}
-.wh{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.wh>span{display:none}
-.whb{background:#fff;color:#5a3a20;border:2px solid var(--bd);border-radius:12px;padding:10px 8px;text-align:center;font-size:15px;font-weight:700;line-height:1.25;min-height:62px}
-.whb .kr{color:var(--mu);font-weight:500}
-.whb:hover{background:var(--soft);border-color:var(--or)}.whb.on{background:var(--or);color:#fff;border-color:var(--or);box-shadow:0 4px 12px rgba(226,136,68,.35)}.whb.on .kr{color:#fff}
-.dl{margin-top:10px}.dl button{flex:1}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.chips .lb{width:100%;font-size:12px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-top:4px}
-.chip{min-height:34px;padding:5px 12px;border-radius:999px;background:#fff;color:#5a3a20;border:1px solid var(--bd);font-size:13px;font-weight:500}
-.chip:hover{background:var(--soft)}.chip.on{background:var(--soft);color:var(--ac);border-color:var(--or);font-weight:700}.chip i{font-style:normal;color:var(--mu);font-size:11px;margin-left:4px}
-.tg{display:inline-block;background:#fff1e4;color:#9a4a10;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600;margin:1px 3px 1px 0;white-space:nowrap}
-.rt td{word-break:normal}.rt td.n,.rt th.n{text-align:right;white-space:nowrap}.rt tr.it{cursor:pointer}.rt tr.it:hover td{background:#ffeedd}.bad{color:#d92d20}
-.st{display:flex;flex-wrap:wrap;gap:10px}.st div{flex:1;min-width:110px;background:var(--soft);border-radius:10px;padding:8px 12px}.st div b{display:block;font-size:22px;color:var(--ac)}
-.foot{text-align:center;color:var(--mu);font-size:12px;margin-top:22px}
-@media(max-width:600px){.top{padding:14px 0 58px}.brand .lg svg{width:78px}.brand h1{font-size:17px}.wrap{padding:0 10px 18px}.tot b{font-size:28px}.card{padding:12px}#sg{max-height:50vh}.tw{max-height:55vh}th,td{padding:8px}.row input{min-width:100%}.row button{width:100%}.wh{grid-template-columns:repeat(2,1fr)}.sb button{padding:0 14px}}
-</style></head><body><div class="top"><div class="in"><div class="brand"><div class="lg"><svg viewBox="0 0 92 20" xmlns="http://www.w3.org/2000/svg" aria-label="NATCOM"><path d="M4.7575 19H0.82125V4.3125H4.72812V5.135C6.05979 4.35167 7.28375 3.96 8.4 3.96C10.3583 3.96 11.7096 4.53771 12.4538 5.69313C13.1979 6.84854 13.57 8.63062 13.57 11.0394V19H9.63375V11.1569C9.63375 9.90354 9.48687 8.98312 9.19312 8.39562C8.89937 7.78854 8.31187 7.485 7.43062 7.485C6.62771 7.485 5.85417 7.62208 5.11 7.89625L4.7575 8.01375V19ZM28.0147 8.895V15.005C28.0539 15.475 28.1322 15.8079 28.2497 16.0038C28.3672 16.18 28.612 16.3073 28.9841 16.3856L28.8666 19.3525C27.8678 19.3525 27.0649 19.284 26.4578 19.1469C25.8703 19.0098 25.273 18.7356 24.6659 18.3244C23.2559 19.0098 21.8166 19.3525 20.3478 19.3525C17.3124 19.3525 15.7947 17.7467 15.7947 14.535C15.7947 12.9683 16.2157 11.8619 17.0578 11.2156C17.8999 10.5498 19.1924 10.1581 20.9353 10.0406L24.0784 9.80562V8.895C24.0784 8.28792 23.9414 7.87667 23.6672 7.66125C23.393 7.42625 22.9524 7.30875 22.3453 7.30875L16.8228 7.54375L16.7053 4.81188C18.8007 4.24396 20.7884 3.96 22.6684 3.96C24.568 3.96 25.9291 4.35167 26.7516 5.135C27.5937 5.91833 28.0147 7.17167 28.0147 8.895ZM21.4053 12.7725C20.3087 12.8704 19.7603 13.4579 19.7603 14.535C19.7603 15.6121 20.2401 16.1506 21.1997 16.1506C21.9439 16.1506 22.7566 16.0331 23.6378 15.7981L24.0784 15.6806V12.5375L21.4053 12.7725ZM39.6102 7.66125H35.9971V13.6831C35.9971 14.2706 36.0069 14.6917 36.0265 14.9462C36.0657 15.1813 36.1734 15.3869 36.3496 15.5631C36.5455 15.7394 36.8392 15.8275 37.2309 15.8275L39.4634 15.7688L39.6396 18.9119C38.3275 19.2056 37.3288 19.3525 36.6434 19.3525C34.8809 19.3525 33.6765 18.9608 33.0302 18.1775C32.384 17.3746 32.0609 15.9058 32.0609 13.7713V7.66125H30.3277V4.3125H32.0609V0.229375H35.9971V4.3125H39.6102V7.66125ZM47.3728 3.96C48.3912 3.96 49.6934 4.11667 51.2797 4.43L52.0728 4.60625L51.9553 7.72C50.4082 7.56333 49.2626 7.485 48.5184 7.485C47.1672 7.485 46.2664 7.77875 45.8159 8.36625C45.3851 8.93417 45.1697 10.021 45.1697 11.6269C45.1697 13.2327 45.3851 14.3392 45.8159 14.9462C46.2664 15.5338 47.177 15.8275 48.5478 15.8275L51.9553 15.5925L52.0728 18.7356C49.9774 19.1469 48.3814 19.3525 47.2847 19.3525C45.1109 19.3525 43.5443 18.7454 42.5847 17.5313C41.6447 16.2975 41.1747 14.3294 41.1747 11.6269C41.1747 8.92437 41.6643 6.97583 42.6434 5.78125C43.6226 4.56708 45.1991 3.96 47.3728 3.96ZM55.3741 5.98688C56.412 4.63563 58.1451 3.96 60.5734 3.96C63.0018 3.96 64.7349 4.63563 65.7728 5.98688C66.8107 7.31854 67.3297 9.19854 67.3297 11.6269C67.3297 16.7773 65.0776 19.3525 60.5734 19.3525C56.0693 19.3525 53.8172 16.7773 53.8172 11.6269C53.8172 9.19854 54.3361 7.31854 55.3741 5.98688ZM58.3997 14.9462C58.8109 15.6512 59.5355 16.0038 60.5734 16.0038C61.6114 16.0038 62.3261 15.6512 62.7178 14.9462C63.1291 14.2413 63.3347 13.1348 63.3347 11.6269C63.3347 10.119 63.1291 9.02229 62.7178 8.33688C62.3261 7.65146 61.6114 7.30875 60.5734 7.30875C59.5355 7.30875 58.8109 7.65146 58.3997 8.33688C58.008 9.02229 57.8122 10.119 57.8122 11.6269C57.8122 13.1348 58.008 14.2413 58.3997 14.9462ZM73.8576 19H69.9213V4.3125H73.8282V5.135C75.1795 4.35167 76.3349 3.96 77.2945 3.96C78.8807 3.96 80.1047 4.42021 80.9663 5.34062C82.768 4.42021 84.413 3.96 85.9013 3.96C87.8401 3.96 89.1815 4.52792 89.9257 5.66375C90.6895 6.78 91.0713 8.57188 91.0713 11.0394V19H87.1351V11.1569C87.1351 9.90354 86.998 8.98312 86.7238 8.39562C86.4497 7.78854 85.9013 7.485 85.0788 7.485C84.4522 7.485 83.6884 7.62208 82.7876 7.89625L82.347 8.04312C82.4253 9.51188 82.4645 10.6281 82.4645 11.3919V19H78.5282V11.4506C78.5282 10.0015 78.4009 8.98312 78.1463 8.39562C77.8918 7.78854 77.3336 7.485 76.472 7.485C75.7082 7.485 74.9543 7.62208 74.2101 7.89625L73.8576 8.01375V19Z" fill="#E28844"/></svg></div><div><h1>Stock Lookup<small class="kr">Tra cứu tồn kho · Chèche stòk</small></h1><div id="meta">Loading data… / Y ap chaje done yo…</div></div></div><button class="ghost" id="adm" hidden>Admin</button></div></div>
-<div class="wrap"><div class="panel">
-<section id="admin" class="card" hidden></section>
-<div class="wh"><span>Depo / Warehouse</span><button class="whb on" data-w="NEW">NEW<small class="kr">Dumez · Tổng kho</small></button><button class="whb" data-w="NOC">NOC<small class="kr">Ứng cứu · SOS</small></button><button class="whb" data-w="CN">Branches<small class="kr">Chi nhánh · Siksisal</small></button><button class="whb" data-w="ROT">Recall (ROT)<small class="kr">Kho thu hồi · Rekiperasyon</small></button></div>
-<div id="flt" hidden></div>
-<div class="sb"><input id="q" placeholder="Type name, item code or serial… / Tape non, kòd atik oswa nimewo seri…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="go">Search<small class="kr">Chèche</small></button><ul id="sg" hidden></ul></div>
+:root{--or:#E28844;--or2:#c9651f;--ink:#7a3d0c;--bg:#f7f4f1;--card:#fff;--tx:#1f1a17;--mu:#857669;--bd:#eadfd5;--soft:#fff4ea;--ok:#1b7f3b;--bad:#d92d20}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.top{background:linear-gradient(120deg,#E28844,#cf6420);color:#fff}
+.top .in{max-width:1000px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:14px}
+.lg{background:#fff;border-radius:10px;padding:8px 12px;display:flex}.lg svg{width:86px;height:auto;display:block}
+.tt{flex:1;min-width:0}.tt b{font-size:18px;display:block;line-height:1.2}.tt small{opacity:.9;font-size:12px}
+.lang{display:flex;background:rgba(255,255,255,.18);border-radius:8px;padding:2px}
+.lang button{border:0;background:none;color:#fff;padding:5px 9px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600}
+.lang button.on{background:#fff;color:var(--or2)}
+.adm{border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:5px;gap:5px}
+.seg button{border:0;border-radius:10px;padding:12px 10px;background:none;cursor:pointer;text-align:center}
+.seg button b{display:block;font-size:16px}.seg button span{font-size:12px;color:var(--mu)}
+.seg button.on{background:var(--or);color:#fff;box-shadow:0 4px 12px rgba(226,136,68,.35)}.seg button.on span{color:#ffe9d7}
+.sbox{margin-top:12px;position:relative}
+.sbox input{width:100%;font-size:17px;padding:15px 16px 15px 48px;border:2px solid var(--bd);border-radius:14px;background:#fff;outline:none}
+.sbox input:focus{border-color:var(--or);box-shadow:0 0 0 4px rgba(226,136,68,.15)}
+.sbox svg{position:absolute;left:16px;top:50%;transform:translateY(-50%)}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.flt select{padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:#fff;min-width:150px;cursor:pointer}
+.flt .sp{flex:1}
+.btn{border:1px solid var(--or);background:#fff;color:var(--or2);border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--soft)}.btn.pri{background:var(--or);color:#fff}.btn.pri:hover{background:var(--or2)}.btn:disabled{opacity:.5;cursor:default}
+.sum{margin:14px 2px 8px;color:var(--mu);font-size:13px}.sum b{color:var(--tx)}
+.list{display:flex;flex-direction:column;gap:8px}
+.it{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;cursor:pointer}
+.it:hover{border-color:var(--or);box-shadow:0 4px 14px rgba(120,60,10,.08)}
+.it .nm{font-weight:600}.it .cd{font:12px ui-monospace,Consolas,monospace;color:var(--mu)}
+.it .q{grid-row:1/3;grid-column:2;text-align:right;align-self:center}.it .q b{font-size:22px;color:var(--or2);display:block;line-height:1.1}.it .q small{color:var(--mu);font-size:12px}
+.it .wh{grid-column:1/3;display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.tg{background:var(--soft);color:var(--ink);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.tg.noc{background:#eef4ff;color:#1d4ed8}.tg.rot{background:#f1f5f2;color:#2f6b45}
+.empty{background:#fff;border:1px dashed var(--bd);border-radius:12px;padding:30px;text-align:center;color:var(--mu)}
+.more{text-align:center;margin:12px 0}
+.ov{position:fixed;inset:0;background:rgba(30,20,10,.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 12px;z-index:50;overflow:auto}
+.dlg{background:#fff;border-radius:16px;max-width:640px;width:100%;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.dlg h3{margin:0 0 4px;font-size:18px}.dlg .x{float:right;border:0;background:none;font-size:22px;cursor:pointer;color:var(--mu)}
+.dlg table{width:100%;border-collapse:collapse;margin-top:12px}.dlg th,.dlg td{padding:8px;border-bottom:1px solid #f1e7de;text-align:left;font-size:14px}
+.dlg th{background:var(--soft);color:var(--ink)}.n{text-align:right!important;white-space:nowrap}
+.big{font-size:32px;color:var(--or2);font-weight:700}
+.fld{display:flex;flex-direction:column;gap:10px;margin-top:12px}.fld input[type=text],.fld input[type=password]{padding:11px 12px;border:1px solid var(--bd);border-radius:10px;outline:none}
+.fld input:focus{border-color:var(--or)}
+.mu{color:var(--mu);font-size:13px}.err{color:var(--bad)}.okc{color:var(--ok)}
+.drop{border:2px dashed var(--or);border-radius:12px;padding:22px;text-align:center;background:var(--soft);cursor:pointer;margin-top:12px}
+.foot{text-align:center;color:var(--mu);font-size:12px;margin:26px 0 10px}
+@media(max-width:600px){.top .in{flex-wrap:wrap;gap:10px}.tt{order:3;flex-basis:100%}.lg svg{width:70px}.wrap{padding:12px}.flt select{flex:1;min-width:0}.it .q b{font-size:19px}}
+</style></head><body>
+<div class="top"><div class="in"><div class="lg"><svg viewBox="0 0 92 20" xmlns="http://www.w3.org/2000/svg" aria-label="NATCOM"><path d="M4.7575 19H0.82125V4.3125H4.72812V5.135C6.05979 4.35167 7.28375 3.96 8.4 3.96C10.3583 3.96 11.7096 4.53771 12.4538 5.69313C13.1979 6.84854 13.57 8.63062 13.57 11.0394V19H9.63375V11.1569C9.63375 9.90354 9.48687 8.98312 9.19312 8.39562C8.89937 7.78854 8.31187 7.485 7.43062 7.485C6.62771 7.485 5.85417 7.62208 5.11 7.89625L4.7575 8.01375V19ZM28.0147 8.895V15.005C28.0539 15.475 28.1322 15.8079 28.2497 16.0038C28.3672 16.18 28.612 16.3073 28.9841 16.3856L28.8666 19.3525C27.8678 19.3525 27.0649 19.284 26.4578 19.1469C25.8703 19.0098 25.273 18.7356 24.6659 18.3244C23.2559 19.0098 21.8166 19.3525 20.3478 19.3525C17.3124 19.3525 15.7947 17.7467 15.7947 14.535C15.7947 12.9683 16.2157 11.8619 17.0578 11.2156C17.8999 10.5498 19.1924 10.1581 20.9353 10.0406L24.0784 9.80562V8.895C24.0784 8.28792 23.9414 7.87667 23.6672 7.66125C23.393 7.42625 22.9524 7.30875 22.3453 7.30875L16.8228 7.54375L16.7053 4.81188C18.8007 4.24396 20.7884 3.96 22.6684 3.96C24.568 3.96 25.9291 4.35167 26.7516 5.135C27.5937 5.91833 28.0147 7.17167 28.0147 8.895ZM21.4053 12.7725C20.3087 12.8704 19.7603 13.4579 19.7603 14.535C19.7603 15.6121 20.2401 16.1506 21.1997 16.1506C21.9439 16.1506 22.7566 16.0331 23.6378 15.7981L24.0784 15.6806V12.5375L21.4053 12.7725ZM39.6102 7.66125H35.9971V13.6831C35.9971 14.2706 36.0069 14.6917 36.0265 14.9462C36.0657 15.1813 36.1734 15.3869 36.3496 15.5631C36.5455 15.7394 36.8392 15.8275 37.2309 15.8275L39.4634 15.7688L39.6396 18.9119C38.3275 19.2056 37.3288 19.3525 36.6434 19.3525C34.8809 19.3525 33.6765 18.9608 33.0302 18.1775C32.384 17.3746 32.0609 15.9058 32.0609 13.7713V7.66125H30.3277V4.3125H32.0609V0.229375H35.9971V4.3125H39.6102V7.66125ZM47.3728 3.96C48.3912 3.96 49.6934 4.11667 51.2797 4.43L52.0728 4.60625L51.9553 7.72C50.4082 7.56333 49.2626 7.485 48.5184 7.485C47.1672 7.485 46.2664 7.77875 45.8159 8.36625C45.3851 8.93417 45.1697 10.021 45.1697 11.6269C45.1697 13.2327 45.3851 14.3392 45.8159 14.9462C46.2664 15.5338 47.177 15.8275 48.5478 15.8275L51.9553 15.5925L52.0728 18.7356C49.9774 19.1469 48.3814 19.3525 47.2847 19.3525C45.1109 19.3525 43.5443 18.7454 42.5847 17.5313C41.6447 16.2975 41.1747 14.3294 41.1747 11.6269C41.1747 8.92437 41.6643 6.97583 42.6434 5.78125C43.6226 4.56708 45.1991 3.96 47.3728 3.96ZM55.3741 5.98688C56.412 4.63563 58.1451 3.96 60.5734 3.96C63.0018 3.96 64.7349 4.63563 65.7728 5.98688C66.8107 7.31854 67.3297 9.19854 67.3297 11.6269C67.3297 16.7773 65.0776 19.3525 60.5734 19.3525C56.0693 19.3525 53.8172 16.7773 53.8172 11.6269C53.8172 9.19854 54.3361 7.31854 55.3741 5.98688ZM58.3997 14.9462C58.8109 15.6512 59.5355 16.0038 60.5734 16.0038C61.6114 16.0038 62.3261 15.6512 62.7178 14.9462C63.1291 14.2413 63.3347 13.1348 63.3347 11.6269C63.3347 10.119 63.1291 9.02229 62.7178 8.33688C62.3261 7.65146 61.6114 7.30875 60.5734 7.30875C59.5355 7.30875 58.8109 7.65146 58.3997 8.33688C58.008 9.02229 57.8122 10.119 57.8122 11.6269C57.8122 13.1348 58.008 14.2413 58.3997 14.9462ZM73.8576 19H69.9213V4.3125H73.8282V5.135C75.1795 4.35167 76.3349 3.96 77.2945 3.96C78.8807 3.96 80.1047 4.42021 80.9663 5.34062C82.768 4.42021 84.413 3.96 85.9013 3.96C87.8401 3.96 89.1815 4.52792 89.9257 5.66375C90.6895 6.78 91.0713 8.57188 91.0713 11.0394V19H87.1351V11.1569C87.1351 9.90354 86.998 8.98312 86.7238 8.39562C86.4497 7.78854 85.9013 7.485 85.0788 7.485C84.4522 7.485 83.6884 7.62208 82.7876 7.89625L82.347 8.04312C82.4253 9.51188 82.4645 10.6281 82.4645 11.3919V19H78.5282V11.4506C78.5282 10.0015 78.4009 8.98312 78.1463 8.39562C77.8918 7.78854 77.3336 7.485 76.472 7.485C75.7082 7.485 74.9543 7.62208 74.2101 7.89625L73.8576 8.01375V19Z" fill="#E28844"/></svg></div>
+<div class="tt"><b id="tTitle">Stock Lookup</b><small id="meta">…</small></div>
+<div class="lang" id="lang"><button data-l="en">EN</button><button data-l="vi">VI</button><button data-l="ht">HT</button></div>
+<button class="adm" id="adm">Admin</button></div></div>
+<div class="wrap">
+ <div class="seg" id="seg"><button data-g="TK"><b id="tTK"></b><span id="cTK"></span></button><button data-g="CN"><b id="tCN"></b><span id="cCN"></span></button></div>
+ <div class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d9711f" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
+ <div class="flt"><select id="fWh"></select><select id="fTy"></select><span class="sp"></span><button class="btn" id="xls"></button></div>
+ <div class="sum" id="sum"></div>
+ <div class="list" id="list"></div>
+ <div class="more" id="more"></div>
+ <div class="foot">NATCOM S.A · <span id="tFoot"></span></div>
 </div>
-<div class="row dl"><button class="ghost" data-d="NEW">Download all NEW<small class="kr">Telechaje tout NEW</small></button><button class="ghost" data-d="NOC">Download all NOC<small class="kr">Telechaje tout NOC</small></button><button class="ghost" id="dlr" hidden>Download this view<small class="kr">Telechaje sa w ap wè a</small></button></div><div id="dlms" class="mu"></div>
-<div id="out"></div><div class="foot">NATCOM S.A · Phòng Quản lý Tài sản / Asset Management</div></div>
+<div id="ov"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
-const fmt=n=>Number(n).toLocaleString("en-US");
-let items=[],sm=[],act=-1,sug=[];
-function call(fn,args){return new Promise((ok,no)=>{const r=google.script.run.withSuccessHandler(ok).withFailureHandler(no);r[fn].apply(r,args)})}
-function init(d){items=d.items;sm=[];items.forEach((it,i)=>{it.k=norm(it.c+" "+it.n);it.s.forEach(s=>sm.push([s[0].toLowerCase(),i]))});
- $("meta").textContent=items.length?"Depo "+W+" · Data as of / Done jiska "+(d.date||"—")+" · "+fmt(items.length)+" items / atik · "+fmt(sm.length)+" serials / nimewo seri":"Depo "+W+": No data yet. Admin, please upload the stock file. / Poko gen done. Admin, tanpri chaje fichye stòk la."}
-let W="NEW";const cache={};
-function load(w){w=w||W;if(isR())return loadRpt();if(cache[w])return init(cache[w]);call("getData",[w]).then(d=>{cache[w]=d;if(w===W)init(d)}).catch(e=>{if(w===W)$("meta").textContent="Load error / Erè chajman: "+(e.message||e)})}
-load();
-
-function find(v){const t=norm(v).split(/\s+/).filter(Boolean),k=v.trim().toLowerCase();if(!t.length)return{p:[],s:[]};
- const p=items.map((it,i)=>[i,it]).filter(x=>t.every(w=>x[1].k.includes(w)));
- p.sort((a,b)=>(b[1].c.toLowerCase().startsWith(k)-a[1].c.toLowerCase().startsWith(k)));
- return{p,s:k.length>=4?sm.filter(x=>x[0].includes(k)).slice(0,50):[]}}
-function suggest(){const v=$("q").value;if(!v.trim()){$("sg").hidden=true;return}
- const r=find(v);sug=r.p.slice(0,8).map(x=>({i:x[0]})).concat(r.s.slice(0,3).map(x=>({i:x[1],f:x[0]})));act=-1;
- $("sg").innerHTML=sug.map((o,n)=>{const it=items[o.i];return`<li data-n="${n}"><span class="nm"><b>${esc(o.f?"Serial "+o.f:it.c)}</b> · ${esc(it.n.split(" | ")[0])}</span><span class="bg">${fmt(it.q)}</span></li>`}).join("");
- $("sg").hidden=!sug.length}
-function pick(o){$("sg").hidden=true;detail(o.i,o.f||"")}
-function search(){$("sg").hidden=true;const r=find($("q").value);if(!r.p.length&&!r.s.length){$("out").innerHTML='<div class="card mu">No matching item found. / Pa jwenn okenn atik.</div>';return}
- const ids=[...new Set(r.p.map(x=>x[0]).concat(r.s.map(x=>x[1])))];
- if(ids.length===1)return detail(ids[0],r.p.length?"":r.s[0][0]);
- $("out").innerHTML='<div class="mu" style="margin-top:12px">'+ids.length+' results / rezilta, pick one / chwazi youn:</div><div class="card">'+ids.slice(0,60).map(i=>`<div class="res" data-i="${i}"><span class="nm"><b>${esc(items[i].c)}</b> · ${esc(items[i].n.split(" | ")[0])}</span><span class="bg">${fmt(items[i].q)} ${esc(items[i].u)}</span></div>`).join("")+"</div>"}
-function detail(i,f){const it=items[i],ns=it.s.length,hp=it.s.some(s=>s[1]),[vn,en]=it.n.split(" | ");
- $("out").innerHTML=`<div class="card"><div class="mu">Code / Kòd ${esc(it.c)}${it.m?" · "+esc(it.m):""}</div><h2>${esc(vn)}</h2>${en?`<div class="mu">${esc(en)}</div>`:""}<div class="tot">Total in stock / Total nan stòk: <b>${fmt(it.q)}</b> ${esc(it.u)}</div><div class="mu">${fmt(ns)} serials / nimewo seri${it.x?` · ${fmt(it.x)} ${esc(it.u)} without serial / san nimewo seri`:""}</div></div>`+
- (ns?`<div class="card"><div class="row"><b>Serial list<small class="kr">Lis nimewo seri</small></b><input id="sf" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Filter serial… / Filtre nimewo seri…" value="${esc(f)}"><span id="cnt" class="mu"></span></div><div class="tw"><table><thead><tr><th>#</th><th>Serial</th>${hp?"<th>Part number / Nimewo pyès</th>":""}</tr></thead><tbody id="tb"></tbody></table></div></div>`:'<div class="card mu">This item is not tracked by serial. / Atik sa a pa swiv pa nimewo seri.</div>');
- if(ns){const rows=()=>{const k=$("sf").value.trim().toLowerCase(),L=it.s.filter(s=>s[0].toLowerCase().includes(k));
-  $("tb").innerHTML=L.map((s,n)=>`<tr><td>${n+1}</td><td>${esc(s[0])}</td>${hp?`<td>${esc(s[1])}</td>`:""}</tr>`).join("");$("cnt").textContent=L.length+"/"+ns};$("sf").oninput=rows;rows()}
- $("out").scrollIntoView({behavior:"smooth"})}
-$("q").oninput=()=>isR()?rptSoon():suggest();$("go").onclick=()=>isR()?renderRpt():search();
-$("q").onkeydown=e=>{if(isR()){if(e.key==="Enter")renderRpt();return}const n=sug.length;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!n)return;act=(act+(e.key==="ArrowDown"?1:-1)+n)%n;[...$("sg").children].forEach((l,k)=>l.classList.toggle("on",k===act))}
- else if(e.key==="Enter"){act>=0&&!$("sg").hidden?pick(sug[act]):search()}else if(e.key==="Escape")$("sg").hidden=true};
-$("sg").onmousedown=e=>{const l=e.target.closest("li");if(l){e.preventDefault();pick(sug[+l.dataset.n])}};
-$("out").onclick=e=>{if(isR()){const t=e.target.closest("tr.it");if(t)rptDetail(t.dataset.c);const m=e.target.closest("#more");if(m){LIM+=500;renderRpt()}const b=e.target.closest("#back");if(b)renderRpt();return}const r=e.target.closest(".res");if(r)detail(+r.dataset.i,"")};
-document.addEventListener("click",e=>{if(!e.target.closest(".sb"))$("sg").hidden=true});
-
-document.querySelectorAll(".whb").forEach(b=>b.onclick=()=>{W=b.dataset.w;document.querySelectorAll(".whb").forEach(x=>x.classList.toggle("on",x===b));items=[];sm=[];sug=[];$("q").value="";$("out").innerHTML="";$("sg").hidden=true;$("meta").textContent="Loading data… / Y ap chaje done yo…";LIM=300;rptUI();load()});
-async function dl(w){const ms=$("dlms");ms.textContent="Preparing "+w+"… / Y ap prepare "+w+"…";
- try{const R=await call("getRows",[w]);if(R.length<2)throw Error("No data / Pa gen done");const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(R),w);XLSX.writeFile(wb,"TonKho_"+w+".xlsx");ms.textContent="Done / Fini: TonKho_"+w+".xlsx"}
- catch(e){ms.textContent="Error / Erè: "+(e.message||e)}}
-document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>dl(b.dataset.d));
-/* ---- v8: Chi nhanh + Kho thu hoi ---- */
-const BR=[["ART","Artibonite"],["CEN","Centre"],["NOR","Nord"],["NOT","Nord-Ouest"],["OUE01","Ouest 1"],["OUE02","Ouest 2"],["OUE03","Ouest 3"],["SUD","Sud"],["MAD","Madeline"]];
-const ROTN={"NATCOM_ROTATIONAL1":"Natcom Reuse 1","NATCOM_ROTATIONAL2":"Natcom Laplain","NATCOM_ROTATIONAL_CAP":"Madeline ROT","NATCOM_ROTATIONAL_NOC":"NOC SOS","NATCOM_HO_TOOLS AND OFFICE_ROTATIONAL":"HO Tools & Office"};
-let RPT=null,LIM=300,rT;const F={CN:{b:"ALL",t:"ALL"},ROT:{w:"ALL"}};
-function isR(){return W==="CN"||W==="ROT"}
-const brOf=wh=>/_CAP$/.test(wh)?"MAD":((wh.match(/^(ART|CEN|NOR|NOT|OUE0[1-3]|SUD)_/)||[])[1]||"NATCOM");
-const tyOf=wh=>/_NOC$/.test(wh)?"NOC":"NEW";
-const whL=wh=>ROTN[wh]||(wh==="NATCOM_NEW_CAP"?"Madeline NEW":wh.replace("_ROTATIONAL"," ROT").replace(/_/g," "));
-function rptUI(){const r=isR();$("flt").hidden=!r;$("dlr").hidden=!r;document.querySelectorAll("[data-d]").forEach(b=>b.hidden=r);
- $("q").placeholder=r?"Type name or item code… / Tape non oswa kòd atik…":"Type name, item code or serial… / Tape non, kòd atik oswa nimewo seri…"}
-function loadRpt(){if(RPT)return showRpt();call("getReport",[]).then(d=>{d.rows.forEach(r=>r.k=norm(r[3]+" "+r[4]));RPT=d;if(isR())showRpt()}).catch(e=>{$("meta").textContent="Load error / Erè chajman: "+(e.message||e)})}
-function grpRows(){return RPT?RPT.rows.filter(r=>r[0]===W):[]}
-function showRpt(){const g=grpRows();
- $("meta").textContent=g.length?(W==="CN"?"Branches / Siksisal":"Recall (ROT) / Rekiperasyon")+" · Data as of / Done jiska "+(RPT.date||"—")+" · "+fmt(new Set(g.map(r=>r[1])).size)+" depo · "+fmt(g.length)+" lines / liy":"No data yet. Admin, please upload Bao_cao_ton_kho file. / Poko gen done.";
- renderFlt();renderRpt()}
-function chip(lb,on,a,n){return `<button class="chip${on?" on":""}" ${a}>${esc(lb)}${n!=null?`<i>${n}</i>`:""}</button>`}
-function renderFlt(){const g=grpRows(),f=F[W];let h="";
- if(W==="CN"){const c={};g.forEach(r=>{const b=brOf(r[1]);c[b]=(c[b]||0)+1});
-  h='<div class="chips"><span class="lb">Branch / Chi nhánh / Siksisal</span>'+chip("All / Tout",f.b==="ALL",'data-k="b" data-v="ALL"')+BR.map(b=>chip(b[0]+" · "+b[1],f.b===b[0],`data-k="b" data-v="${b[0]}"`,c[b[0]]||0)).join("")+'</div>'+
-   '<div class="chips"><span class="lb">Type / Loại kho / Tip</span>'+[["ALL","NEW + NOC"],["NEW","NEW"],["NOC","NOC"]].map(t=>chip(t[1],f.t===t[0],`data-k="t" data-v="${t[0]}"`)).join("")+'</div>'}
- else{const c={};g.forEach(r=>c[r[1]]=(c[r[1]]||0)+1);const ws=Object.keys(c).sort((a,b)=>(brOf(a)==="NATCOM")-(brOf(b)==="NATCOM")||a.localeCompare(b));
-  h='<div class="chips"><span class="lb">Recall depo / Kho thu hồi</span>'+chip("All / Tout",f.w==="ALL",'data-k="w" data-v="ALL"')+ws.map(w=>chip(whL(w),f.w===w,`data-k="w" data-v="${esc(w)}"`,c[w])).join("")+'</div>'}
- $("flt").innerHTML=h}
-$("flt").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;F[W][b.dataset.k]=b.dataset.v;LIM=300;renderFlt();renderRpt()};
-function rptFiltered(){const f=F[W],t=norm($("q").value).split(/\s+/).filter(Boolean);
- return grpRows().filter(r=>{if(W==="CN"){if(f.b!=="ALL"&&brOf(r[1])!==f.b)return false;if(f.t!=="ALL"&&tyOf(r[1])!==f.t)return false}else if(f.w!=="ALL"&&r[1]!==f.w)return false;return t.every(w=>r.k.includes(w))})}
-function rptItems(rows){const m={},o=[];rows.forEach(r=>{let it=m[r[3]];if(!it){it=m[r[3]]={c:r[3],n:r[4],u:r[5],g:0,b:0,t:0,w:[]};o.push(it)}it.g+=r[6];it.b+=r[7];it.t+=r[8];it.w.push(r)});return o.sort((a,b)=>a.n.localeCompare(b.n))}
-function rptSoon(){clearTimeout(rT);rT=setTimeout(()=>{LIM=300;renderRpt()},150)}
-function renderRpt(){$("sg").hidden=true;if(!RPT)return;const rows=rptFiltered(),its=rptItems(rows);let T=0,B=0;rows.forEach(r=>{T+=r[8];B+=r[7]});
- let h=`<div class="card st"><div><b>${fmt(its.length)}</b><span class="mu">Items / Atik</span></div><div><b>${fmt(new Set(rows.map(r=>r[1])).size)}</b><span class="mu">Depo</span></div><div><b>${fmt(T)}</b><span class="mu">Total qty / Kantite</span></div><div><b class="${B?"bad":""}">${fmt(B)}</b><span class="mu">Broken / Kase</span></div></div>`;
- if(!its.length)h+='<div class="card mu">No matching item found. / Pa jwenn okenn atik.</div>';
- else h+='<div class="card"><div class="tw"><table class="rt"><thead><tr><th>#</th><th>Code / Kòd</th><th>Item / Atik</th><th class="n">Total</th><th>Depo</th></tr></thead><tbody>'+
-  its.slice(0,LIM).map((it,i)=>`<tr class="it" data-c="${esc(it.c)}"><td>${i+1}</td><td>${esc(it.c)}</td><td>${esc(it.n.split(" | ")[0])}<div class="mu">${esc(it.u)}</div></td><td class="n"><b>${fmt(it.t)}</b>${it.b?`<div class="bad">${fmt(it.b)} kase</div>`:""}</td><td>${it.w.map(r=>`<span class="tg">${esc(whL(r[1]))}: ${fmt(r[8])}</span>`).join("")}</td></tr>`).join("")+
-  '</tbody></table></div>'+(its.length>LIM?`<div class="row"><button class="ghost" id="more">Show more / Plis (${fmt(its.length-LIM)})</button></div>`:"")+'</div>';
- $("out").innerHTML=h}
-function rptDetail(c){const rows=rptFiltered().filter(r=>r[3]===c);if(!rows.length)return;const it=rptItems(rows)[0],[vn,en]=it.n.split(" | ");
- $("out").innerHTML=`<div class="row"><button class="ghost" id="back">← Back / Retounen</button></div><div class="card"><div class="mu">Code / Kòd ${esc(it.c)}</div><h2>${esc(vn)}</h2>${en?`<div class="mu">${esc(en)}</div>`:""}<div class="tot">Total in stock / Total nan stòk: <b>${fmt(it.t)}</b> ${esc(it.u)}</div></div>`+
- `<div class="card"><div class="tw"><table class="rt"><thead><tr><th>#</th><th>Depo</th><th class="n">Good / Bon</th><th class="n">Broken / Kase</th><th class="n">Total</th></tr></thead><tbody>`+
- it.w.sort((a,b)=>b[8]-a[8]).map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(whL(r[1]))}</b><div class="mu">${esc(r[2])}</div></td><td class="n">${fmt(r[6])}</td><td class="n ${r[7]?"bad":""}">${fmt(r[7])}</td><td class="n"><b>${fmt(r[8])}</b></td></tr>`).join("")+`</tbody></table></div></div>`;
- $("out").scrollIntoView({behavior:"smooth"})}
-$("dlr").onclick=()=>{const R=rptFiltered();if(!R.length){$("dlms").textContent="No data / Pa gen done";return}
- const A=[["WhCode","Warehouse","Code","Name","Unit","Good","Broken","Total"]].concat(R.map(r=>[r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8]]));
- const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(A),W);const fn="TonKho_"+(W==="CN"?"ChiNhanh":"ThuHoi")+".xlsx";XLSX.writeFile(wb,fn);$("dlms").textContent="Done / Fini: "+fn};
-/* ---- Admin ---- */
 const ISADMIN=<?!= isAdmin ?>;
-let rows=null,rdate="";
-$("adm").onclick=()=>{const a=$("admin");a.hidden=!a.hidden;if(!a.hidden)adminUI()};
-function parse(buf){const wb=XLSX.read(buf,{type:"array"}),R=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:""});
- const h=R.findIndex(r=>r.some(c=>/^\s*code\s*$/i.test(c))&&r.some(c=>/serial/i.test(c)));if(h<0)throw Error("header row (Code / Serial Number) not found / pa jwenn liy tit la");
- const H=R[h],ix=re=>H.findIndex(c=>re.test(String(c))),I={n:ix(/name/i),c:ix(/^\s*code\s*$/i),s:ix(/serial/i),p:ix(/part/i),q:ix(/quantity/i),u:ix(/^\s*unit\s*$/i),m:ix(/manufact/i)};
- let date="";for(const r of R.slice(0,h)){const m=String(r[0]).match(/date:\s*(\S+)/i);if(m)date=m[1]}
- const out=[],t=(r,k)=>k<0?"":String(r[k]).trim();
- for(const r of R.slice(h+1)){if(!/^\d+$/.test(String(r[0]).trim()))continue;const c=t(r,I.c);if(!c)continue;
-  out.push([c,t(r,I.n),t(r,I.u).split("|")[0].trim(),t(r,I.m),t(r,I.s),t(r,I.p),Number(r[I.q])||0])}
- return{rows:out,date:date||new Date().toLocaleDateString("en-US")}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+const sp=n=>{const p=String(n).replace(/^["\s]+/,"").split(/\s*\|\s*/);return [p[0],p[1]&&p[1]!==p[0]?p[1]:""]};
+const fmt=n=>(Math.round(n*100)/100).toLocaleString("en-US");
+function call(fn,args){return new Promise((ok,no)=>{const r=google.script.run.withSuccessHandler(ok).withFailureHandler(no);r[fn].apply(r,args||[])})}
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- i18n ---------- */
+const T={
+ en:{title:"Stock Lookup",TK:"Main warehouses",TKs:"Dumez · NOC · Madeline",CN:"Branches",CNs:"8 branches",ph:"Search item name or code…",allWh:"All warehouses",allBr:"All branches",allTy:"All types",NEW:"New (NEW)",NOC:"Emergency (NOC)",ROT:"Recall (ROT)",xls:"Excel",items:"items",whs:"warehouses",total:"total qty",broken:"broken",none:"No matching item.",nodata:"No data yet — admin please upload the stock report.",asof:"Data as of",more:"Show more",code:"Code",wh:"Warehouse",good:"Good",brk:"Broken",tot:"Total",foot:"Asset Management Department",login:"Admin sign-in",loginS:"Use your NATCOM portal (AssetHome) account",user:"Username",pass:"Password",remember:"Remember on this device",signin:"Sign in",signout:"Sign out",checking:"Checking…",imp:"Update stock data",impS:"Choose the file Bao_cao_ton_kho_dd-mm-yyyy.xls. Old data is fully replaced.",pick:"Click to choose the file",read:"Read",rows:"rows",upload:"Upload",uploading:"Uploading",done:"Done! Updated",sessExp:"Session expired, please sign in again.",perm:"First-time setup needed: open the Apps Script editor, choose function CAP_QUYEN_1_LAN and click Run, then Allow.",close:"Close"},
+ vi:{title:"Tra cứu tồn kho",TK:"Tổng kho",TKs:"Dumez · NOC · Madeline",CN:"Chi nhánh",CNs:"8 chi nhánh",ph:"Tìm tên hoặc mã hàng…",allWh:"Tất cả kho",allBr:"Tất cả chi nhánh",allTy:"Tất cả loại",NEW:"Hàng mới (NEW)",NOC:"Ứng cứu (NOC)",ROT:"Thu hồi (ROT)",xls:"Excel",items:"mã hàng",whs:"kho",total:"tổng SL",broken:"hỏng",none:"Không tìm thấy mã hàng.",nodata:"Chưa có dữ liệu — admin hãy tải file báo cáo tồn kho.",asof:"Dữ liệu ngày",more:"Xem thêm",code:"Mã",wh:"Kho",good:"Tốt",brk:"Hỏng",tot:"Tổng",foot:"Phòng Quản lý Tài sản",login:"Đăng nhập admin",loginS:"Dùng tài khoản trang chủ NATCOM (AssetHome)",user:"Tên đăng nhập",pass:"Mật khẩu",remember:"Ghi nhớ trên máy này",signin:"Đăng nhập",signout:"Đăng xuất",checking:"Đang kiểm tra…",imp:"Cập nhật dữ liệu tồn kho",impS:"Chọn file Bao_cao_ton_kho_dd-mm-yyyy.xls. Dữ liệu cũ sẽ được thay toàn bộ.",pick:"Bấm để chọn file",read:"Đã đọc",rows:"dòng",upload:"Tải lên",uploading:"Đang tải lên",done:"Xong! Đã cập nhật",sessExp:"Phiên đã hết hạn, hãy đăng nhập lại.",perm:"Cần cấp quyền 1 lần: mở trình soạn thảo Apps Script, chọn hàm CAP_QUYEN_1_LAN, bấm Chạy rồi Cho phép.",close:"Đóng"},
+ ht:{title:"Chèche stòk",TK:"Depo prensipal",TKs:"Dumez · NOC · Madeline",CN:"Siksisal",CNs:"8 siksisal",ph:"Chèche non oswa kòd atik…",allWh:"Tout depo",allBr:"Tout siksisal",allTy:"Tout tip",NEW:"Nouvo (NEW)",NOC:"Ijans (NOC)",ROT:"Rekiperasyon (ROT)",xls:"Excel",items:"atik",whs:"depo",total:"kantite",broken:"kase",none:"Pa jwenn okenn atik.",nodata:"Poko gen done — admin tanpri chaje rapò stòk la.",asof:"Done jiska",more:"Plis",code:"Kòd",wh:"Depo",good:"Bon",brk:"Kase",tot:"Total",foot:"Depatman Jesyon Byen",login:"Konekte admin",loginS:"Sèvi ak kont pòtay NATCOM (AssetHome)",user:"Non itilizatè",pass:"Modpas",remember:"Sonje sou aparèy sa a",signin:"Konekte",signout:"Dekonekte",checking:"Ap verifye…",imp:"Mete done stòk ajou",impS:"Chwazi fichye Bao_cao_ton_kho_dd-mm-yyyy.xls. Ansyen done yo ap ranplase nèt.",pick:"Klike pou chwazi fichye a",read:"Li",rows:"liy",upload:"Voye",uploading:"Ap voye",done:"Fini! Mete ajou",sessExp:"Sesyon an fini, tanpri konekte ankò.",perm:"Bezwen otorizasyon yon fwa: louvri editè Apps Script, chwazi fonksyon CAP_QUYEN_1_LAN, klike Run epi Allow.",close:"Fèmen"}};
+let L=LS.get("tk_lang")||"en";if(!T[L])L="en";const t=k=>T[L][k]||k;
+
+/* ---------- warehouses ---------- */
+const BR=[["ART","Artibonite"],["CEN","Centre"],["NOR","Nord"],["NOT","Nord-Ouest"],["OUE01","Ouest 1"],["OUE02","Ouest 2"],["OUE03","Ouest 3"],["SUD","Sud"]];
+const TKW={"NATCOM_NEW":"Dumez NEW","NATCOM_NOC":"NOC","NATCOM_NEW_CAP":"Madeline NEW","NATCOM_ROTATIONAL_CAP":"Madeline ROT","NATCOM_ROTATIONAL1":"Natcom ROT 1","NATCOM_ROTATIONAL2":"Laplain ROT","NATCOM_ROTATIONAL_NOC":"NOC SOS ROT","NATCOM_HO_TOOLS AND OFFICE_ROTATIONAL":"HO Tools ROT"};
+const brOf=wh=>(wh.match(/^(ART|CEN|NOR|NOT|OUE0[1-3]|SUD)_/)||[])[1]||"";
+const grpOf=wh=>brOf(wh)?"CN":"TK";
+const tyOf=wh=>/ROTATIONAL/.test(wh)?"ROT":/_NOC$/.test(wh)?"NOC":"NEW";
+const whL=wh=>TKW[wh]||(brOf(wh)+" "+tyOf(wh));
+function classify(wc){if(/ROTATIONAL/.test(wc))return true;if(TKW[wc])return true;return /^(ART|CEN|NOR|NOT|OUE0[1-3]|SUD)_(NEW|NOC)$/.test(wc)}
+
+/* ---------- state ---------- */
+let DATA=[],META={},G=LS.get("tk_g")||"TK",LIM=150,VIEW=[];
+const F={TK:{wh:"ALL",ty:"ALL"},CN:{wh:"ALL",ty:"ALL"}};
+
+function applyLang(){document.documentElement.lang=L;$("tTitle").textContent=t("title");$("tTK").textContent=t("TK");$("tCN").textContent=t("CN");
+ $("q").placeholder=t("ph");$("xls").textContent="⬇ "+t("xls");$("tFoot").textContent=t("foot");
+ document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));renderAll()}
+function renderMeta(){$("meta").textContent=DATA.length?t("asof")+" "+(META.date||"—"):t("nodata");
+ const c={TK:0,CN:0};DATA.forEach(r=>c[r.g]++);$("cTK").textContent=t("TKs");$("cCN").textContent=t("CNs")}
+function renderFilters(){
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.g===G));
+ const f=F[G];let o;
+ if(G==="TK"){const ws=[...new Set(DATA.filter(r=>r.g==="TK").map(r=>r.wh))].sort((a,b)=>Object.keys(TKW).indexOf(a)-Object.keys(TKW).indexOf(b));
+  o=`<option value="ALL">${t("allWh")}</option>`+ws.map(w=>`<option value="${esc(w)}"${f.wh===w?" selected":""}>${esc(whL(w))}</option>`).join("")}
+ else o=`<option value="ALL">${t("allBr")}</option>`+BR.map(b=>`<option value="${b[0]}"${f.wh===b[0]?" selected":""}>${b[0]} · ${b[1]}</option>`).join("");
+ $("fWh").innerHTML=o;$("fWh").value=f.wh;
+ $("fTy").innerHTML=`<option value="ALL">${t("allTy")}</option>`+["NEW","NOC","ROT"].map(x=>`<option value="${x}"${f.ty===x?" selected":""}>${t(x)}</option>`).join("");$("fTy").value=f.ty}
+function filtered(){const f=F[G],w=norm($("q").value).split(/\s+/).filter(Boolean);
+ return DATA.filter(r=>{if(r.g!==G)return false;if(f.wh!=="ALL"&&(G==="TK"?r.wh!==f.wh:brOf(r.wh)!==f.wh))return false;if(f.ty!=="ALL"&&r.ty!==f.ty)return false;return w.every(x=>r.k.includes(x))})}
+function group(rows){const m={},o=[];rows.forEach(r=>{let it=m[r.c];if(!it){it=m[r.c]={c:r.c,n:r.n,u:r.u,t:0,b:0,w:[]};o.push(it)}it.t+=r.t;it.b+=r.b;it.w.push(r)});
+ const q=norm($("q").value).trim();return o.sort((a,b)=>(q&&b.c.toLowerCase().startsWith(q))-(q&&a.c.toLowerCase().startsWith(q))||sp(a.n)[0].localeCompare(sp(b.n)[0]))}
+function renderList(){const rows=filtered();VIEW=group(rows);let T_=0,B=0;rows.forEach(r=>{T_+=r.t;B+=r.b});
+ $("sum").innerHTML=DATA.length?`<b>${fmt(VIEW.length)}</b> ${t("items")} · <b>${fmt(new Set(rows.map(r=>r.wh)).size)}</b> ${t("whs")} · ${t("total")} <b>${fmt(T_)}</b>`+(B?` · <span class="err">${t("broken")} <b>${fmt(B)}</b></span>`:""):"";
+ $("list").innerHTML=!DATA.length?`<div class="empty">${t("nodata")}</div>`:!VIEW.length?`<div class="empty">${t("none")}</div>`:
+  VIEW.slice(0,LIM).map((it,i)=>{const [vn,en]=sp(it.n);return `<div class="it" data-i="${i}"><div><div class="nm">${esc(L==="vi"?vn:(en||vn))}</div><div class="cd">${esc(it.c)} · ${esc(it.u)}</div></div>
+  <div class="q"><b>${fmt(it.t)}</b><small>${esc(it.u)}</small></div><div class="wh">${it.w.map(r=>`<span class="tg ${r.ty.toLowerCase()}">${esc(whL(r.wh))}: ${fmt(r.t)}</span>`).join("")}</div></div>`}).join("");
+ $("more").innerHTML=VIEW.length>LIM?`<button class="btn" id="mo">${t("more")} (${fmt(VIEW.length-LIM)})</button>`:"";
+ if($("mo"))$("mo").onclick=()=>{LIM+=300;renderList()}}
+function renderAll(){renderMeta();renderFilters();renderList()}
+function detail(it){const [vn,en]=sp(it.n);
+ openDlg(`<button class="x" data-close>×</button><div class="mu">${t("code")} ${esc(it.c)}</div><h3>${esc(vn)}</h3>${en?`<div class="mu">${esc(en)}</div>`:""}
+ <div style="margin-top:8px"><span class="big">${fmt(it.t)}</span> ${esc(it.u)}</div>
+ <table><thead><tr><th>${t("wh")}</th><th class="n">${t("good")}</th><th class="n">${t("brk")}</th><th class="n">${t("tot")}</th></tr></thead><tbody>`+
+ it.w.slice().sort((a,b)=>b.t-a.t).map(r=>`<tr><td><b>${esc(whL(r.wh))}</b><div class="mu">${esc(r.whn)}</div></td><td class="n">${fmt(r.gd)}</td><td class="n ${r.b?"err":""}">${fmt(r.b)}</td><td class="n"><b>${fmt(r.t)}</b></td></tr>`).join("")+`</tbody></table>`)}
+function openDlg(html){$("ov").innerHTML=`<div class="ov"><div class="dlg">${html}</div></div>`;
+ $("ov").querySelector(".ov").onclick=e=>{if(e.target.classList.contains("ov")||e.target.hasAttribute("data-close"))closeDlg()}}
+function closeDlg(){$("ov").innerHTML=""}
+
+/* ---------- events ---------- */
+$("seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;G=b.dataset.g;LS.set("tk_g",G);LIM=150;renderFilters();renderList()};
+$("fWh").onchange=()=>{F[G].wh=$("fWh").value;LIM=150;renderList()};
+$("fTy").onchange=()=>{F[G].ty=$("fTy").value;LIM=150;renderList()};
+let qT;$("q").oninput=()=>{clearTimeout(qT);qT=setTimeout(()=>{LIM=150;renderList()},120)};
+$("list").onclick=e=>{const d=e.target.closest(".it");if(d)detail(VIEW[+d.dataset.i])};
+$("lang").onclick=e=>{const b=e.target.closest("button");if(!b)return;L=b.dataset.l;LS.set("tk_lang",L);applyLang()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDlg()});
+$("xls").onclick=()=>{if(typeof XLSX==="undefined")return;const rows=filtered();if(!rows.length)return;
+ const A=[[t("wh"),"WhCode",t("code"),"Name",t("good"),t("brk"),t("tot"),"Unit"]].concat(rows.map(r=>[whL(r.wh),r.wh,r.c,r.n,r.gd,r.b,r.t,r.u]));
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(A),G==="TK"?"Tong kho":"Chi nhanh");XLSX.writeFile(wb,"TonKho_"+(G==="TK"?"TongKho":"ChiNhanh")+"_"+(META.date||"")+".xlsx")};
+
+/* ---------- load ---------- */
+function load(){call("getReport").then(d=>{META={date:d.date};
+ DATA=(d.rows||[]).filter(r=>classify(r[1])).map(r=>({g:grpOf(r[1]),wh:r[1],whn:r[2],c:String(r[3]),n:String(r[4]),u:r[5],gd:+r[6]||0,b:+r[7]||0,t:+r[8]||0,ty:tyOf(r[1]),k:norm(r[3]+" "+r[4])}));
+ renderAll()}).catch(e=>{$("meta").textContent="Error: "+(e.message||e)})}
+
+/* ---------- admin ---------- */
+let KEY="",WHO="";
 function parseRpt(buf){const wb=XLSX.read(buf,{type:"array"}),R=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:""});
- const h=R.findIndex(r=>r.some(c=>/warehouse\s*code/i.test(c)));if(h<0)throw Error("This is not the Bao_cao_ton_kho file (no 'Warehouse code' column) / Se pa bon fichye a");
+ const h=R.findIndex(r=>r.some(c=>/warehouse\s*code/i.test(c)));if(h<0)throw Error("Không phải file Bao_cao_ton_kho (thiếu cột 'Warehouse code')");
  const H=R[h].map(c=>String(c).trim()),ix=re=>H.findIndex(c=>re.test(c)),I={w:ix(/^ware.*house$/i),c:ix(/warehouse\s*code/i),n:ix(/product\s*name/i),p:ix(/^code$/i),u:ix(/^unit$/i),q:ix(/quantity/i)};
  let date="";for(const r of R.slice(0,h)){const m=r.join(" ").match(/data\s*report:\s*(\S+)/i);if(m)date=m[1]}
- const out=[],t=(r,k)=>k<0?"":String(r[k]).trim(),cnt={CN:0,ROT:0};
- for(const r of R.slice(h+1)){const wc=t(r,I.c).toUpperCase(),pc=t(r,I.p);if(!wc||!pc)continue;
-  const g=/ROTATIONAL/.test(wc)?"ROT":(wc==="NATCOM_NEW_CAP"||/^(ART|CEN|NOR|NOT|OUE0[1-3]|SUD)_(NEW|NOC)$/.test(wc))?"CN":"";if(!g)continue;
-  const gd=Number(r[I.q])||0,bk=Number(r[I.q+1])||0,tt=r[I.q+2]===""?gd+bk:(Number(r[I.q+2])||0);cnt[g]++;
-  out.push([g,wc,t(r,I.w),pc,t(r,I.n),t(r,I.u).split("|")[0].trim(),gd,bk,tt])}
- return{rows:out,date:date||new Date().toLocaleDateString("en-US"),cnt}}
-let PASS="",WHO="";
-const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-function adminOK(g,remember){PASS=g.key;WHO=g.name||g.user;if(remember&&g.token)LS.set("qlts_tk",g.token);adminUI()}
-function adminUI(){const a=$("admin");
- if(!PASS){const tk=LS.get("qlts_tk");
-  a.innerHTML='<b>Admin login · NATCOM portal account<small class="kr">Dùng tài khoản trang chủ AssetHome · Konekte ak kont pòtay la</small></b><div class="row"><input id="apu" placeholder="Username / Tên đăng nhập" autocomplete="username" autocapitalize="off"><input type="password" id="apw" placeholder="Password / Mật khẩu" autocomplete="current-password"><button id="alg">Login / Antre</button></div><label class="mu" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="arm" checked style="min-height:0"> Remember on this device / Ghi nhớ trên máy này</label><div class="mu" id="ams">'+(tk?"Checking saved session… / Đang kiểm tra phiên đã lưu…":"Same account and password as the NATCOM portal. / Cùng tài khoản và mật khẩu với trang chủ.")+'</div>';
-  const go=async()=>{const u=$("apu").value.trim(),p=$("apw").value;if(!u||!p){$("ams").textContent="Enter username and password / Nhập tài khoản và mật khẩu";return}
-   $("ams").textContent="Checking… / Y ap verifye…";$("alg").disabled=true;
-   try{adminOK(await call("adminLogin",[u,p]),$("arm").checked)}catch(x){$("alg").disabled=false;$("ams").textContent="Error / Erè: "+(x.message||x)}};
-  $("alg").onclick=go;$("apw").onkeydown=e=>{if(e.key==="Enter")go()};
-  if(tk)call("adminResume",[tk]).then(g=>adminOK(g,true)).catch(x=>{if(/SESSION/.test(x.message||x))LS.set("qlts_tk",null);$("ams").textContent=/SESSION/.test(x.message||x)?"Session expired, please sign in again. / Phiên đã hết hạn, đăng nhập lại.":"Error / Erè: "+(x.message||x)});
-  return}
- a.innerHTML='<div class="row" style="justify-content:space-between;margin:0"><b>Import stock data<small class="kr">Enpòte done stòk · Nhập dữ liệu</small></b><span class="mu">👤 '+esc(WHO)+' <button class="ghost" id="alo" style="min-height:32px;padding:4px 10px;margin-left:6px">Sign out / Đăng xuất</button></span></div><div class="mu">Choose the report file (.xls / .xlsx) for each warehouse; old data of that warehouse is fully replaced. / Chwazi fichye rapò a pou chak depo; ansyen done depo sa a ap ranplase nèt.</div>'+
-  [["NEW","Depo NEW (serial)"],["NOC","Depo NOC (serial)"],["RPT","Branches + Recall ROT · Chi nhánh + Kho thu hồi (Bao_cao_ton_kho)"]].map(x=>`<div class="card" data-w="${x[0]}"><b>${x[1]}</b><div class="row"><input type="file" accept=".xls,.xlsx"><button disabled>Upload<small class="kr">Voye</small></button></div><div class="mu"></div></div>`).join("");
- $("alo").onclick=()=>{PASS="";WHO="";LS.set("qlts_tk",null);adminUI()};
- a.querySelectorAll("[data-w]").forEach(box=>{const w=box.dataset.w,R=w==="RPT",fl=box.querySelector("input"),pb=box.querySelector("button"),ms=box.querySelector(".mu");let rows=null,date="";
-  fl.onchange=async e=>{try{ms.textContent="Reading file… / Y ap li fichye a…";const p=(R?parseRpt:parse)(await e.target.files[0].arrayBuffer());rows=p.rows;date=p.date;if(!rows.length)throw Error("No valid rows / Pa gen liy valab");
-   ms.textContent="Read / Li "+fmt(rows.length)+" rows / liy"+(R?" (Branches "+fmt(p.cnt.CN)+" · ROT "+fmt(p.cnt.ROT)+")":", "+fmt(new Set(rows.map(r=>r[0])).size)+" items / atik")+", date / dat "+date+". Click Upload. / Klike Voye.";pb.disabled=false}catch(x){rows=null;pb.disabled=true;ms.textContent="Error / Erè: "+x.message}};
-  pb.onclick=async()=>{pb.disabled=true;const N=1500;
-   try{for(let i=0;i<rows.length||i===0;i+=N){ms.textContent="Uploading / Y ap voye "+Math.min(i+N,rows.length)+"/"+rows.length+"…";
-     if(R)await call("saveReportChunk",[rows.slice(i,i+N),i===0,date,PASS]);else await call("saveChunk",[w,rows.slice(i,i+N),i===0,date,PASS])}
-    ms.textContent="Done! Updated / Fini! Mete ajou "+fmt(rows.length)+" rows / liy.";if(R){RPT=null;if(isR())load()}else{delete cache[w];if(w===W)load()}}
-   catch(x){pb.disabled=false;ms.textContent="Upload error / Erè pandan voye a: "+(x.message||x);if(/hết hạn|fini/.test(x.message||"")){PASS="";setTimeout(adminUI,1500)}}}})}
-if(ISADMIN){$("admin").hidden=false;adminUI()}
+ const out=[],s=(r,k)=>k<0?"":String(r[k]).trim(),cnt={TK:0,CN:0};
+ for(const r of R.slice(h+1)){const wc=s(r,I.c).toUpperCase(),pc=s(r,I.p);if(!wc||!pc||!classify(wc))continue;
+  const gd=Number(r[I.q])||0,bk=Number(r[I.q+1])||0,tt=r[I.q+2]===""?gd+bk:(Number(r[I.q+2])||0),g=grpOf(wc);cnt[g]++;
+  out.push([g,wc,s(r,I.w),pc,s(r,I.n),s(r,I.u).split("|")[0].trim(),gd,bk,tt])}
+ return{rows:out,date:date||new Date().toLocaleDateString("en-GB").replace(/\//g,"-"),cnt}}
+function errMsg(x){const m=String(x&&x.message||x);return /UrlFetchApp|external_request/.test(m)?t("perm"):m}
+function admBtn(){$("adm").textContent=KEY?"👤 "+WHO:"Admin"}
+function adminOK(g,remember){KEY=g.key;WHO=g.name||g.user;if(remember&&g.token)LS.set("qlts_tk",g.token);admBtn()}
+function loginDlg(msg){openDlg(`<button class="x" data-close>×</button><h3>${t("login")}</h3><div class="mu">${t("loginS")}</div>
+ <div class="fld"><input type="text" id="apu" placeholder="${t("user")}" autocomplete="username" autocapitalize="off"><input type="password" id="apw" placeholder="${t("pass")}" autocomplete="current-password">
+ <label class="mu"><input type="checkbox" id="arm" checked> ${t("remember")}</label><button class="btn pri" id="alg">${t("signin")}</button><div class="mu" id="ams">${msg||""}</div></div>`);
+ const go=async()=>{const u=$("apu").value.trim(),p=$("apw").value;if(!u||!p)return;$("ams").textContent=t("checking");$("alg").disabled=true;
+  try{adminOK(await call("adminLogin",[u,p]),$("arm").checked);importDlg()}catch(x){$("alg").disabled=false;$("ams").innerHTML='<span class="err">'+esc(errMsg(x))+'</span>'}};
+ $("alg").onclick=go;$("apw").onkeydown=e=>{if(e.key==="Enter")go()};setTimeout(()=>$("apu").focus(),50)}
+function importDlg(){openDlg(`<button class="x" data-close>×</button><h3>${t("imp")}</h3><div class="mu">👤 ${esc(WHO)} · <a href="#" id="alo">${t("signout")}</a></div>
+ <div class="mu" style="margin-top:8px">${t("impS")}</div><label class="drop"><input type="file" id="af" accept=".xls,.xlsx" hidden><b>📄 ${t("pick")}</b><div class="mu" id="afn"></div></label>
+ <div class="fld"><button class="btn pri" id="aup" disabled>${t("upload")}</button><div class="mu" id="ams"></div></div>`);
+ let rows=null,date="";
+ $("alo").onclick=e=>{e.preventDefault();KEY="";WHO="";LS.set("qlts_tk",null);admBtn();closeDlg()};
+ $("af").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("afn").textContent=f.name;try{const p=parseRpt(await f.arrayBuffer());rows=p.rows;date=p.date;
+  if(!rows.length)throw Error("0 "+t("rows"));$("ams").innerHTML=`${t("read")} <b>${fmt(rows.length)}</b> ${t("rows")} (${t("TK")} ${fmt(p.cnt.TK)} · ${t("CN")} ${fmt(p.cnt.CN)}) · ${t("asof")} <b>${esc(date)}</b>`;$("aup").disabled=false}
+  catch(x){rows=null;$("aup").disabled=true;$("ams").innerHTML='<span class="err">'+esc(x.message)+'</span>'}};
+ $("aup").onclick=async()=>{$("aup").disabled=true;const N=1500;
+  try{for(let i=0;i<rows.length||i===0;i+=N){$("ams").textContent=t("uploading")+" "+Math.min(i+N,rows.length)+"/"+rows.length+"…";await call("saveReportChunk",[rows.slice(i,i+N),i===0,date,KEY])}
+   $("ams").innerHTML=`<span class="okc">✔ ${t("done")} ${fmt(rows.length)} ${t("rows")}.</span>`;load()}
+  catch(x){$("aup").disabled=false;const m=errMsg(x);$("ams").innerHTML='<span class="err">'+esc(m)+'</span>';if(/hết hạn|fini/.test(m)){KEY="";admBtn();setTimeout(()=>loginDlg(t("sessExp")),1200)}}}}
+$("adm").onclick=()=>KEY?importDlg():loginDlg();
+(function autoLogin(){const tk=LS.get("qlts_tk");if(!tk){if(ISADMIN)loginDlg();return}
+ call("adminResume",[tk]).then(g=>{adminOK(g,true);if(ISADMIN)importDlg()}).catch(x=>{if(/SESSION/.test(x.message||x))LS.set("qlts_tk",null);if(ISADMIN)loginDlg(/SESSION/.test(x.message||x)?t("sessExp"):errMsg(x))})})();
+
+applyLang();load();
 </script></body></html>
