@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NATCOM Stock Lookup</title>
+<meta name="theme-color" content="#d9711f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NATCOM Stock">
+<style>
+:root{--or:#E28844;--or2:#c9651f;--ink:#7a3d0c;--bg:#f7f4f1;--tx:#1f1a17;--mu:#857669;--bd:#eadfd5;--soft:#fff4ea;--ok:#1b7f3b;--bad:#d92d20}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+.top{background:linear-gradient(120deg,#E28844,#cf6420);color:#fff;padding-top:env(safe-area-inset-top)}
+.top .in{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.lg{background:#fff;border-radius:9px;padding:7px 10px;display:flex}.lg svg{width:80px;height:auto;display:block}
+.tt{flex:1;min-width:0}.tt b{font-size:17px;display:block;line-height:1.2}.tt small{font-size:12px;opacity:.95}
+.tt small.old{background:#fff;color:var(--bad);padding:1px 6px;border-radius:5px;font-weight:600}
+.lang{display:flex;background:rgba(255,255,255,.18);border-radius:8px;padding:2px}
+.lang button{border:0;background:none;color:#fff;padding:5px 8px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600}
+.lang button.on{background:#fff;color:var(--or2)}
+.adm{border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 24px}
+.stk{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 8px;margin:0 -2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:10px;padding:10px 8px;background:none;cursor:pointer;text-align:center}
+.seg button b{display:block;font-size:15px}.seg button span{font-size:12px;color:var(--mu)}
+.seg button.on{background:var(--or);color:#fff;box-shadow:0 4px 12px rgba(226,136,68,.35)}.seg button.on span{color:#ffe9d7}
+.sbox{margin-top:8px;position:relative}
+.sbox input{width:100%;font-size:17px;padding:13px 42px 13px 46px;border:2px solid var(--bd);border-radius:14px;background:#fff;outline:none;-webkit-appearance:none}
+.sbox input:focus{border-color:var(--or);box-shadow:0 0 0 4px rgba(226,136,68,.15)}
+.sbox .ic{position:absolute;left:15px;top:50%;transform:translateY(-50%)}
+.sbox .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#eee;border-radius:50%;width:28px;height:28px;cursor:pointer;color:var(--mu);display:none}
+.flt{display:flex;gap:6px;margin-top:8px;align-items:center}
+.flt select{padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:#fff;cursor:pointer;min-width:0;flex:1;max-width:220px}
+.flt .sp{flex:1}
+.btn{border:1px solid var(--or);background:#fff;color:var(--or2);border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--soft)}.btn.pri{background:var(--or);color:#fff}.btn.pri:hover{background:var(--or2)}.btn:disabled{opacity:.5;cursor:default}
+.ov-cards{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:thin}
+.oc{flex:0 0 auto;min-width:128px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:9px 12px;cursor:pointer;text-align:left}
+.oc:hover,.oc.on{border-color:var(--or);background:var(--soft)}
+.oc b{display:block;font-size:13px}.oc .v{font-size:18px;font-weight:700;color:var(--or2)}.oc .s{font-size:11px;color:var(--mu)}
+.sum{margin:8px 2px;color:var(--mu);font-size:13px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sum b{color:var(--tx)}
+.list{display:flex;flex-direction:column;gap:8px}
+.it{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:11px 13px;display:grid;grid-template-columns:1fr auto;gap:3px 12px;cursor:pointer}
+.it:hover{border-color:var(--or);box-shadow:0 4px 14px rgba(120,60,10,.08)}
+.it .nm{font-weight:600;overflow-wrap:anywhere}
+.cd{font:12px ui-monospace,Consolas,monospace;color:var(--mu);background:#f3eee9;border:0;border-radius:5px;padding:1px 6px;cursor:copy}
+.cd:hover{background:var(--soft);color:var(--or2)}
+.it .q{grid-row:1/3;grid-column:2;text-align:right;align-self:center}.it .q b{font-size:21px;color:var(--or2);display:block;line-height:1.1}.it .q small{color:var(--mu);font-size:12px}
+.it .wh{grid-column:1/3;display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.tg{background:var(--soft);color:var(--ink);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.tg.noc{background:#eef4ff;color:#1d4ed8}.tg.rot{background:#eef6f0;color:#2f6b45}
+.empty{background:#fff;border:1px dashed var(--bd);border-radius:12px;padding:28px;text-align:center;color:var(--mu)}
+.sk{height:74px;border-radius:12px;background:linear-gradient(90deg,#efe8e2 25%,#f7f2ee 50%,#efe8e2 75%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.more{text-align:center;margin:12px 0}
+.ov{position:fixed;inset:0;background:rgba(30,20,10,.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 12px;z-index:50;overflow:auto}
+.dlg{background:#fff;border-radius:16px;max-width:640px;width:100%;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.dlg h3{margin:4px 0;font-size:18px}.dlg .x{float:right;border:0;background:none;font-size:24px;cursor:pointer;color:var(--mu);line-height:1}
+.dlg table{width:100%;border-collapse:collapse;margin-top:12px}.dlg th,.dlg td{padding:8px;border-bottom:1px solid #f1e7de;text-align:left;font-size:14px}
+.dlg th{background:var(--soft);color:var(--ink)}.n{text-align:right!important;white-space:nowrap}
+.big{font-size:32px;color:var(--or2);font-weight:700}
+.fld{display:flex;flex-direction:column;gap:10px;margin-top:12px}.fld input[type=text],.fld input[type=password]{padding:11px 12px;border:1px solid var(--bd);border-radius:10px;outline:none;font-size:16px}
+.fld input:focus{border-color:var(--or)}
+.mu{color:var(--mu);font-size:13px}.err{color:var(--bad)}.okc{color:var(--ok)}
+.drop{display:block;border:2px dashed var(--or);border-radius:12px;padding:22px;text-align:center;background:var(--soft);cursor:pointer;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b211a;color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.inst{display:none;margin:10px 0 0;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;align-items:center;gap:10px;font-size:13px}
+.inst.on{display:flex}.inst span{flex:1}
+.foot{text-align:center;color:var(--mu);font-size:12px;margin:24px 0 10px}
+@media(max-width:640px){.top .in{padding:10px 12px;gap:8px}.lg{padding:6px 8px}.lg svg{width:62px}.tt b{font-size:15px}.tt small{font-size:11px}
+ .adm{padding:5px 8px;font-size:12px}.lang button{padding:4px 6px}.wrap{padding:0 10px 20px}.seg button{padding:8px 6px}.seg button span{display:none}
+ .it .q b{font-size:19px}.flt{flex-wrap:wrap}.flt select{max-width:none;flex:1 1 44%;font-size:14px}.flt #fSo{flex:1 1 60%}}
+</style></head><body>
+<div class="top"><div class="in"><div class="lg"><svg viewBox="0 0 92 20" xmlns="http://www.w3.org/2000/svg" aria-label="NATCOM"><path d="M4.7575 19H0.82125V4.3125H4.72812V5.135C6.05979 4.35167 7.28375 3.96 8.4 3.96C10.3583 3.96 11.7096 4.53771 12.4538 5.69313C13.1979 6.84854 13.57 8.63062 13.57 11.0394V19H9.63375V11.1569C9.63375 9.90354 9.48687 8.98312 9.19312 8.39562C8.89937 7.78854 8.31187 7.485 7.43062 7.485C6.62771 7.485 5.85417 7.62208 5.11 7.89625L4.7575 8.01375V19ZM28.0147 8.895V15.005C28.0539 15.475 28.1322 15.8079 28.2497 16.0038C28.3672 16.18 28.612 16.3073 28.9841 16.3856L28.8666 19.3525C27.8678 19.3525 27.0649 19.284 26.4578 19.1469C25.8703 19.0098 25.273 18.7356 24.6659 18.3244C23.2559 19.0098 21.8166 19.3525 20.3478 19.3525C17.3124 19.3525 15.7947 17.7467 15.7947 14.535C15.7947 12.9683 16.2157 11.8619 17.0578 11.2156C17.8999 10.5498 19.1924 10.1581 20.9353 10.0406L24.0784 9.80562V8.895C24.0784 8.28792 23.9414 7.87667 23.6672 7.66125C23.393 7.42625 22.9524 7.30875 22.3453 7.30875L16.8228 7.54375L16.7053 4.81188C18.8007 4.24396 20.7884 3.96 22.6684 3.96C24.568 3.96 25.9291 4.35167 26.7516 5.135C27.5937 5.91833 28.0147 7.17167 28.0147 8.895ZM21.4053 12.7725C20.3087 12.8704 19.7603 13.4579 19.7603 14.535C19.7603 15.6121 20.2401 16.1506 21.1997 16.1506C21.9439 16.1506 22.7566 16.0331 23.6378 15.7981L24.0784 15.6806V12.5375L21.4053 12.7725ZM39.6102 7.66125H35.9971V13.6831C35.9971 14.2706 36.0069 14.6917 36.0265 14.9462C36.0657 15.1813 36.1734 15.3869 36.3496 15.5631C36.5455 15.7394 36.8392 15.8275 37.2309 15.8275L39.4634 15.7688L39.6396 18.9119C38.3275 19.2056 37.3288 19.3525 36.6434 19.3525C34.8809 19.3525 33.6765 18.9608 33.0302 18.1775C32.384 17.3746 32.0609 15.9058 32.0609 13.7713V7.66125H30.3277V4.3125H32.0609V0.229375H35.9971V4.3125H39.6102V7.66125ZM47.3728 3.96C48.3912 3.96 49.6934 4.11667 51.2797 4.43L52.0728 4.60625L51.9553 7.72C50.4082 7.56333 49.2626 7.485 48.5184 7.485C47.1672 7.485 46.2664 7.77875 45.8159 8.36625C45.3851 8.93417 45.1697 10.021 45.1697 11.6269C45.1697 13.2327 45.3851 14.3392 45.8159 14.9462C46.2664 15.5338 47.177 15.8275 48.5478 15.8275L51.9553 15.5925L52.0728 18.7356C49.9774 19.1469 48.3814 19.3525 47.2847 19.3525C45.1109 19.3525 43.5443 18.7454 42.5847 17.5313C41.6447 16.2975 41.1747 14.3294 41.1747 11.6269C41.1747 8.92437 41.6643 6.97583 42.6434 5.78125C43.6226 4.56708 45.1991 3.96 47.3728 3.96ZM55.3741 5.98688C56.412 4.63563 58.1451 3.96 60.5734 3.96C63.0018 3.96 64.7349 4.63563 65.7728 5.98688C66.8107 7.31854 67.3297 9.19854 67.3297 11.6269C67.3297 16.7773 65.0776 19.3525 60.5734 19.3525C56.0693 19.3525 53.8172 16.7773 53.8172 11.6269C53.8172 9.19854 54.3361 7.31854 55.3741 5.98688ZM58.3997 14.9462C58.8109 15.6512 59.5355 16.0038 60.5734 16.0038C61.6114 16.0038 62.3261 15.6512 62.7178 14.9462C63.1291 14.2413 63.3347 13.1348 63.3347 11.6269C63.3347 10.119 63.1291 9.02229 62.7178 8.33688C62.3261 7.65146 61.6114 7.30875 60.5734 7.30875C59.5355 7.30875 58.8109 7.65146 58.3997 8.33688C58.008 9.02229 57.8122 10.119 57.8122 11.6269C57.8122 13.1348 58.008 14.2413 58.3997 14.9462ZM73.8576 19H69.9213V4.3125H73.8282V5.135C75.1795 4.35167 76.3349 3.96 77.2945 3.96C78.8807 3.96 80.1047 4.42021 80.9663 5.34062C82.768 4.42021 84.413 3.96 85.9013 3.96C87.8401 3.96 89.1815 4.52792 89.9257 5.66375C90.6895 6.78 91.0713 8.57188 91.0713 11.0394V19H87.1351V11.1569C87.1351 9.90354 86.998 8.98312 86.7238 8.39562C86.4497 7.78854 85.9013 7.485 85.0788 7.485C84.4522 7.485 83.6884 7.62208 82.7876 7.89625L82.347 8.04312C82.4253 9.51188 82.4645 10.6281 82.4645 11.3919V19H78.5282V11.4506C78.5282 10.0015 78.4009 8.98312 78.1463 8.39562C77.8918 7.78854 77.3336 7.485 76.472 7.485C75.7082 7.485 74.9543 7.62208 74.2101 7.89625L73.8576 8.01375V19Z" fill="#E28844"/></svg></div>
+<div class="tt"><b id="tTitle">Stock Lookup</b><small id="meta">…</small></div>
+<div class="lang" id="lang"><button data-l="en">EN</button><button data-l="vi">VI</button><button data-l="ht">HT</button></div>
+<button class="adm" id="adm">Admin</button></div></div>
+<div class="wrap">
+ <div class="stk">
+  <div class="seg" id="seg"><button data-g="TK"><b id="tTK"></b><span>Dumez · NOC · Madeline</span></button><button data-g="CN"><b id="tCN"></b><span id="cCN"></span></button></div>
+  <div class="sbox"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d9711f" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="clr" id="clr" aria-label="Clear">✕</button></div>
+  <div class="flt"><select id="fWh"></select><select id="fTy"></select><select id="fSo"></select><button class="btn" id="xls" title="Excel">⬇</button></div>
+ </div>
+ <div class="inst" id="inst"><span id="instT"></span><button class="btn pri" id="instB"></button><button class="btn" id="instX">✕</button></div>
+ <div class="ov-cards" id="ovc"></div>
+ <div class="sum" id="sum"></div>
+ <div class="list" id="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+ <div class="more" id="more"></div>
+ <div class="foot">NATCOM S.A · <span id="tFoot"></span></div>
+</div>
+<div id="ov"></div><div class="toast" id="toast"></div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbzchwT4Wm9EmK0nDT3PeMwAzb5by8XmgtcSBB8y9l69LaJ24QtrHDMjMJLLrO_KvHWF3A/exec";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+const sp=n=>{const p=String(n).replace(/^["\s]+/,"").split(/\s*\|\s*/);return [p[0],p[1]&&p[1]!==p[0]?p[1]:""]};
+const fmt=n=>(Math.round(n*100)/100).toLocaleString("en-US");
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+async function apiGet(q){const r=await fetch(API+"?api="+q,{cache:"no-store"});return r.json()}
+async function apiPost(b){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)});const j=await r.json();if(!j.ok)throw Error(j.error||"Error");return j}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1600)}
+
+/* ---------- i18n ---------- */
+const T={
+ en:{title:"Stock Lookup",TK:"Main warehouses",CN:"Branches",CNs:"8 branches",ph:"Search item name or code…",allWh:"All warehouses",allBr:"All branches",allTy:"All types",NEW:"New (NEW)",NOC:"Emergency (NOC)",ROT:"Recall (ROT)",soN:"Sort: name",soD:"Qty: high → low",soA:"Qty: low → high",items:"items",whs:"warehouses",total:"total",broken:"broken",none:"No matching item.",nodata:"No data yet — admin please upload the stock report.",upd:"Updated",today:"today",dago:"days ago",d1:"1 day ago",more:"Show more",code:"Code",wh:"Warehouse",good:"Good",brk:"Broken",tot:"Total",copied:"Code copied",foot:"Asset Management Department",login:"Admin sign-in",loginS:"Use your NATCOM portal (AssetHome) account",user:"Username",pass:"Password",remember:"Remember on this device",signin:"Sign in",signout:"Sign out",checking:"Checking…",imp:"Update stock data",impS:"Choose the file Bao_cao_ton_kho_dd-mm-yyyy.xls. Old data is fully replaced.",pick:"Click to choose the file",read:"Read",rows:"rows",upload:"Upload",uploading:"Uploading",done:"Done! Updated",sessExp:"Session expired, please sign in again.",offline:"Offline — showing saved data",inst:"Install this app on your phone for quick access.",instB:"Install",iosInst:"On iPhone: tap Share ⬆ then “Add to Home Screen”.",loadErr:"Cannot load data"},
+ vi:{title:"Tra cứu tồn kho",TK:"Tổng kho",CN:"Chi nhánh",CNs:"8 chi nhánh",ph:"Tìm tên hoặc mã hàng…",allWh:"Tất cả kho",allBr:"Tất cả chi nhánh",allTy:"Tất cả loại",NEW:"Hàng mới (NEW)",NOC:"Ứng cứu (NOC)",ROT:"Thu hồi (ROT)",soN:"Sắp xếp: tên",soD:"SL: nhiều → ít",soA:"SL: ít → nhiều",items:"mã hàng",whs:"kho",total:"tổng SL",broken:"hỏng",none:"Không tìm thấy mã hàng.",nodata:"Chưa có dữ liệu — admin hãy tải file báo cáo tồn kho.",upd:"Cập nhật",today:"hôm nay",dago:"ngày trước",d1:"1 ngày trước",more:"Xem thêm",code:"Mã",wh:"Kho",good:"Tốt",brk:"Hỏng",tot:"Tổng",copied:"Đã sao chép mã",foot:"Phòng Quản lý Tài sản",login:"Đăng nhập admin",loginS:"Dùng tài khoản trang chủ NATCOM (AssetHome)",user:"Tên đăng nhập",pass:"Mật khẩu",remember:"Ghi nhớ trên máy này",signin:"Đăng nhập",signout:"Đăng xuất",checking:"Đang kiểm tra…",imp:"Cập nhật dữ liệu tồn kho",impS:"Chọn file Bao_cao_ton_kho_dd-mm-yyyy.xls. Dữ liệu cũ sẽ được thay toàn bộ.",pick:"Bấm để chọn file",read:"Đã đọc",rows:"dòng",upload:"Tải lên",uploading:"Đang tải lên",done:"Xong! Đã cập nhật",sessExp:"Phiên đã hết hạn, hãy đăng nhập lại.",offline:"Mất mạng — đang xem dữ liệu đã lưu",inst:"Cài app này lên điện thoại để mở nhanh.",instB:"Cài đặt",iosInst:"Trên iPhone: bấm Chia sẻ ⬆ rồi “Thêm vào MH chính”.",loadErr:"Không tải được dữ liệu"},
+ ht:{title:"Chèche stòk",TK:"Depo prensipal",CN:"Siksisal",CNs:"8 siksisal",ph:"Chèche non oswa kòd atik…",allWh:"Tout depo",allBr:"Tout siksisal",allTy:"Tout tip",NEW:"Nouvo (NEW)",NOC:"Ijans (NOC)",ROT:"Rekiperasyon (ROT)",soN:"Triye: non",soD:"Kantite: plis → mwens",soA:"Kantite: mwens → plis",items:"atik",whs:"depo",total:"total",broken:"kase",none:"Pa jwenn okenn atik.",nodata:"Poko gen done — admin tanpri chaje rapò stòk la.",upd:"Mizajou",today:"jodi a",dago:"jou pase",d1:"1 jou pase",more:"Plis",code:"Kòd",wh:"Depo",good:"Bon",brk:"Kase",tot:"Total",copied:"Kòd la kopye",foot:"Depatman Jesyon Byen",login:"Konekte admin",loginS:"Sèvi ak kont pòtay NATCOM (AssetHome)",user:"Non itilizatè",pass:"Modpas",remember:"Sonje sou aparèy sa a",signin:"Konekte",signout:"Dekonekte",checking:"Ap verifye…",imp:"Mete done stòk ajou",impS:"Chwazi fichye Bao_cao_ton_kho_dd-mm-yyyy.xls. Ansyen done yo ap ranplase nèt.",pick:"Klike pou chwazi fichye a",read:"Li",rows:"liy",upload:"Voye",uploading:"Ap voye",done:"Fini! Mete ajou",sessExp:"Sesyon an fini, tanpri konekte ankò.",offline:"San entènèt — done ki te sove",inst:"Enstale app sa a sou telefòn ou.",instB:"Enstale",iosInst:"Sou iPhone: peze Pataje ⬆ epi “Ajoute sou ekran an”.",loadErr:"Pa ka chaje done yo"}};
+function defLang(){const s=LS.get("tk_lang");if(s&&T[s])return s;const n=(navigator.language||"en").toLowerCase();return n.startsWith("vi")?"vi":(n.startsWith("ht")||n.startsWith("fr"))?"ht":"en"}
+let L=defLang();const t=k=>T[L][k]||k;
+
+/* ---------- warehouses ---------- */
+const BR=[["ART","Artibonite"],["CEN","Centre"],["NOR","Nord"],["NOT","Nord-Ouest"],["OUE01","Ouest 1"],["OUE02","Ouest 2"],["OUE03","Ouest 3"],["SUD","Sud"]];
+const TKW={"NATCOM_NEW":"Dumez NEW","NATCOM_NOC":"NOC","NATCOM_NEW_CAP":"Madeline NEW","NATCOM_ROTATIONAL_CAP":"Madeline ROT","NATCOM_ROTATIONAL1":"Natcom ROT 1","NATCOM_ROTATIONAL2":"Laplain ROT","NATCOM_ROTATIONAL_NOC":"NOC SOS ROT","NATCOM_HO_TOOLS AND OFFICE_ROTATIONAL":"HO Tools ROT"};
+const TKO=Object.keys(TKW);
+const brOf=wh=>(wh.match(/^(ART|CEN|NOR|NOT|OUE0[1-3]|SUD)_/)||[])[1]||"";
+const grpOf=wh=>brOf(wh)?"CN":"TK";
+const tyOf=wh=>/ROTATIONAL/.test(wh)?"ROT":/_NOC$/.test(wh)?"NOC":"NEW";
+const whL=wh=>TKW[wh]||(brOf(wh)+" "+tyOf(wh));
+function classify(wc){return /ROTATIONAL/.test(wc)||!!TKW[wc]||/^(ART|CEN|NOR|NOT|OUE0[1-3]|SUD)_(NEW|NOC)$/.test(wc)}
+
+/* ---------- state ---------- */
+let DATA=[],META={},WHN={},G=LS.get("tk_g")||"TK",LIM=120,VIEW=[];
+const F={TK:{wh:"ALL",ty:"ALL"},CN:{wh:"ALL",ty:"ALL"}};let SO=LS.get("tk_so")||"N";
+
+function applyLang(){document.documentElement.lang=L;$("tTitle").textContent=t("title");$("tTK").textContent=t("TK");$("tCN").textContent=t("CN");$("cCN").textContent=t("CNs");
+ $("q").placeholder=t("ph");$("tFoot").textContent=t("foot");$("instT").textContent=t("inst");$("instB").textContent=t("instB");
+ document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));renderAll()}
+function parseD(s){const m=String(s||"").match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);return m?new Date(+m[3],m[2]-1,+m[1]):null}
+function renderMeta(){const el=$("meta");if(!DATA.length){el.textContent=META.err?t("loadErr"):t("nodata");el.className="";return}
+ const d=parseD(META.date),days=d?Math.floor((Date.now()-d)/864e5):null;
+ el.textContent=t("upd")+" "+(META.date||"—")+(days==null?"":" · "+(days<=0?t("today"):days===1?t("d1"):days+" "+t("dago")))+(META.offline?" · "+t("offline"):"");
+ el.className=days!=null&&days>7?"old":""}
+function renderFilters(){
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.g===G));
+ const f=F[G];let o;
+ if(G==="TK"){const ws=[...new Set(DATA.filter(r=>r.g==="TK").map(r=>r.wh))].sort((a,b)=>TKO.indexOf(a)-TKO.indexOf(b));
+  o=`<option value="ALL">${t("allWh")}</option>`+ws.map(w=>`<option value="${esc(w)}">${esc(whL(w))}</option>`).join("")}
+ else o=`<option value="ALL">${t("allBr")}</option>`+BR.map(b=>`<option value="${b[0]}">${b[0]} · ${b[1]}</option>`).join("");
+ $("fWh").innerHTML=o;$("fWh").value=f.wh;
+ $("fTy").innerHTML=`<option value="ALL">${t("allTy")}</option>`+["NEW","NOC","ROT"].map(x=>`<option value="${x}">${t(x)}</option>`).join("");$("fTy").value=f.ty;
+ $("fSo").innerHTML=[["N","soN"],["D","soD"],["A","soA"]].map(x=>`<option value="${x[0]}">${t(x[1])}</option>`).join("");$("fSo").value=SO}
+function base(){const f=F[G];return DATA.filter(r=>r.g===G&&(f.ty==="ALL"||r.ty===f.ty))}
+function filtered(){const f=F[G],w=norm($("q").value).split(/\s+/).filter(Boolean);
+ return base().filter(r=>{if(f.wh!=="ALL"&&(G==="TK"?r.wh!==f.wh:brOf(r.wh)!==f.wh))return false;return w.every(x=>r.k.includes(x))})}
+function group(rows){const m={},o=[];rows.forEach(r=>{let it=m[r.c];if(!it){it=m[r.c]={c:r.c,n:r.n,u:r.u,t:0,b:0,w:[]};o.push(it)}it.t+=r.t;it.b+=r.b;it.w.push(r)});
+ const q=norm($("q").value).trim(),pc=(a,b)=>(q&&b.c.toLowerCase().startsWith(q))-(q&&a.c.toLowerCase().startsWith(q));
+ return o.sort((a,b)=>pc(a,b)||(SO==="D"?b.t-a.t:SO==="A"?a.t-b.t:0)||sp(a.n)[0].localeCompare(sp(b.n)[0]))}
+function renderOverview(){const f=F[G],rows=base(),q=$("q").value.trim();let units;
+ if(G==="CN")units=BR.map(b=>[b[0],b[1],rows.filter(r=>brOf(r.wh)===b[0])]);
+ else units=TKO.map(w=>[w,TKW[w],rows.filter(r=>r.wh===w)]).filter(u=>u[2].length);
+ if(!DATA.length){$("ovc").innerHTML="";return}
+ $("ovc").innerHTML=units.map(u=>{const it=new Set(u[2].map(r=>r.c)).size,tt=u[2].reduce((s,r)=>s+r.t,0),bk=u[2].reduce((s,r)=>s+r.b,0);
+  return `<button class="oc${f.wh===u[0]?" on":""}" data-w="${esc(u[0])}"><b>${esc(G==="CN"?u[0]+" · "+u[1]:u[1])}</b><span class="v">${fmt(it)}</span> <span class="s">${t("items")}</span><div class="s">${t("total")} ${fmt(tt)}${bk?` · <span class="err">${t("broken")} ${fmt(bk)}</span>`:""}</div></button>`}).join("")}
+function renderList(){const rows=filtered();VIEW=group(rows);let T_=0,B=0;rows.forEach(r=>{T_+=r.t;B+=r.b});
+ $("clr").style.display=$("q").value?"block":"none";
+ $("sum").innerHTML=DATA.length?`<b>${fmt(VIEW.length)}</b> ${t("items")} · <b>${fmt(new Set(rows.map(r=>r.wh)).size)}</b> ${t("whs")} · ${t("total")} <b>${fmt(T_)}</b>`+(B?` · <span class="err">${t("broken")} <b>${fmt(B)}</b></span>`:""):"";
+ if(!DATA.length){$("list").innerHTML=META.loading?'<div class="sk"></div><div class="sk"></div><div class="sk"></div>':`<div class="empty">${META.err?t("loadErr"):t("nodata")}</div>`;$("more").innerHTML="";return}
+ $("list").innerHTML=!VIEW.length?`<div class="empty">${t("none")}</div>`:
+  VIEW.slice(0,LIM).map((it,i)=>{const [vn,en]=sp(it.n);return `<div class="it" data-i="${i}"><div><div class="nm">${esc(L==="vi"?vn:(en||vn))}</div><button class="cd" data-c="${esc(it.c)}">${esc(it.c)}</button> <span class="mu">${esc(it.u)}</span></div>
+  <div class="q"><b>${fmt(it.t)}</b><small>${esc(it.u)}</small></div><div class="wh">${it.w.slice().sort((a,b)=>b.t-a.t).map(r=>`<span class="tg ${r.ty.toLowerCase()}">${esc(whL(r.wh))}: ${fmt(r.t)}</span>`).join("")}</div></div>`}).join("");
+ $("more").innerHTML=VIEW.length>LIM?`<button class="btn" id="mo">${t("more")} (${fmt(VIEW.length-LIM)})</button>`:"";
+ if($("mo"))$("mo").onclick=()=>{LIM+=300;renderList()}}
+function renderAll(){renderMeta();renderFilters();renderOverview();renderList()}
+function detail(it){const [vn,en]=sp(it.n);
+ openDlg(`<button class="x" data-close>×</button><button class="cd" data-c="${esc(it.c)}">${t("code")} ${esc(it.c)}</button><h3>${esc(vn)}</h3>${en?`<div class="mu">${esc(en)}</div>`:""}
+ <div style="margin-top:8px"><span class="big">${fmt(it.t)}</span> ${esc(it.u)}</div>
+ <table><thead><tr><th>${t("wh")}</th><th class="n">${t("good")}</th><th class="n">${t("brk")}</th><th class="n">${t("tot")}</th></tr></thead><tbody>`+
+ it.w.slice().sort((a,b)=>b.t-a.t).map(r=>`<tr><td><b>${esc(whL(r.wh))}</b><div class="mu">${esc(WHN[r.wh]||"")}</div></td><td class="n">${fmt(r.gd)}</td><td class="n ${r.b?"err":""}">${fmt(r.b)}</td><td class="n"><b>${fmt(r.t)}</b></td></tr>`).join("")+`</tbody></table>`)}
+function openDlg(html){$("ov").innerHTML=`<div class="ov"><div class="dlg">${html}</div></div>`;
+ $("ov").querySelector(".ov").onclick=e=>{if(e.target.classList.contains("ov")||e.target.hasAttribute("data-close"))closeDlg()}}
+function closeDlg(){$("ov").innerHTML=""}
+function copyCode(c){(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).catch(()=>{const a=document.createElement("textarea");a.value=c;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}).finally(()=>toast(t("copied")+": "+c))}
+
+/* ---------- events ---------- */
+$("seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;G=b.dataset.g;LS.set("tk_g",G);LIM=120;renderFilters();renderOverview();renderList()};
+$("fWh").onchange=()=>{F[G].wh=$("fWh").value;LIM=120;renderOverview();renderList()};
+$("fTy").onchange=()=>{F[G].ty=$("fTy").value;LIM=120;renderOverview();renderList()};
+$("fSo").onchange=()=>{SO=$("fSo").value;LS.set("tk_so",SO);renderList()};
+$("ovc").onclick=e=>{const b=e.target.closest(".oc");if(!b)return;const w=b.dataset.w;F[G].wh=F[G].wh===w?"ALL":w;$("fWh").value=F[G].wh;LIM=120;renderOverview();renderList()};
+let qT;$("q").oninput=()=>{clearTimeout(qT);qT=setTimeout(()=>{LIM=120;renderList()},100)};
+$("q").onkeydown=e=>{if(e.key==="Enter")$("q").blur()};
+$("clr").onclick=()=>{$("q").value="";renderList();$("q").focus()};
+document.addEventListener("click",e=>{const c=e.target.closest(".cd");if(c){e.stopPropagation();copyCode(c.dataset.c)}},true);
+$("list").onclick=e=>{const d=e.target.closest(".it");if(d)detail(VIEW[+d.dataset.i])};
+$("lang").onclick=e=>{const b=e.target.closest("button");if(!b)return;L=b.dataset.l;LS.set("tk_lang",L);applyLang()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDlg();if(e.key==="/"&&document.activeElement!==$("q")&&!$("ov").innerHTML){e.preventDefault();$("q").focus()}});
+
+/* ---------- Excel (load library only when needed) ---------- */
+let xlsxP=null;function needXLSX(){return xlsxP||(xlsxP=new Promise((ok,no)=>{if(window.XLSX)return ok();const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=ok;s.onerror=()=>{xlsxP=null;no(Error("XLSX"))};document.head.appendChild(s)}))}
+$("xls").onclick=async()=>{const rows=filtered();if(!rows.length)return;await needXLSX();
+ const A=[[t("wh"),"WhCode",t("code"),"Name",t("good"),t("brk"),t("tot"),"Unit"]].concat(rows.map(r=>[whL(r.wh),r.wh,r.c,r.n,r.gd,r.b,r.t,r.u]));
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(A),G==="TK"?"Tong kho":"Chi nhanh");XLSX.writeFile(wb,"TonKho_"+(G==="TK"?"TongKho":"ChiNhanh")+"_"+(META.date||"")+".xlsx")};
+
+/* ---------- load: saved copy first, then check for new data ---------- */
+function setData(d){META={date:d.date,ver:d.ver};WHN=d.wh||{};
+ DATA=(d.rows||[]).filter(r=>classify(r[0])).map(r=>({g:grpOf(r[0]),wh:r[0],c:String(r[1]),n:String(r[2]),u:r[3],gd:+r[4]||0,b:+r[5]||0,t:+r[6]||0,ty:tyOf(r[0]),k:norm(r[1]+" "+r[2])}))}
+async function load(force){
+ const saved=LS.get("tk_data10");let cur="";
+ if(saved&&!DATA.length){try{const d=JSON.parse(saved);setData(d);cur=d.ver;renderAll()}catch(e){}}else if(DATA.length)cur=META.ver;
+ if(!DATA.length){META.loading=1;renderList()}
+ try{
+  if(!force&&cur!==""){const m=await apiGet("meta");if(m.ok&&m.ver===cur&&m.date===META.date){META.offline=0;renderMeta();return}}
+  const d=await apiGet("data");if(!d.ok)throw Error("data");setData(d);LS.set("tk_data10",JSON.stringify(d));renderAll()
+ }catch(e){if(DATA.length){META.offline=1;renderMeta()}else{META.err=1;META.loading=0;renderAll()}}}
+
+/* ---------- admin ---------- */
+let KEY="",WHO="";
+function parseRpt(buf){const wb=XLSX.read(buf,{type:"array"}),R=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:""});
+ const h=R.findIndex(r=>r.some(c=>/warehouse\s*code/i.test(c)));if(h<0)throw Error("Không phải file Bao_cao_ton_kho (thiếu cột 'Warehouse code')");
+ const H=R[h].map(c=>String(c).trim()),ix=re=>H.findIndex(c=>re.test(c)),I={w:ix(/^ware.*house$/i),c:ix(/warehouse\s*code/i),n:ix(/product\s*name/i),p:ix(/^code$/i),u:ix(/^unit$/i),q:ix(/quantity/i)};
+ let date="";for(const r of R.slice(0,h)){const m=r.join(" ").match(/data\s*report:\s*(\S+)/i);if(m)date=m[1]}
+ const out=[],s=(r,k)=>k<0?"":String(r[k]).trim(),cnt={TK:0,CN:0};
+ for(const r of R.slice(h+1)){const wc=s(r,I.c).toUpperCase(),pc=s(r,I.p);if(!wc||!pc||!classify(wc))continue;
+  const gd=Number(r[I.q])||0,bk=Number(r[I.q+1])||0,tt=r[I.q+2]===""?gd+bk:(Number(r[I.q+2])||0),g=grpOf(wc);cnt[g]++;
+  out.push([g,wc,s(r,I.w),pc,s(r,I.n),s(r,I.u).split("|")[0].trim(),gd,bk,tt])}
+ return{rows:out,date:date||new Date().toLocaleDateString("en-GB").replace(/\//g,"-"),cnt}}
+function admBtn(){$("adm").textContent=KEY?"👤 "+WHO:"Admin"}
+function adminOK(g,remember){KEY=g.key;WHO=g.name||g.user;if(remember&&g.token)LS.set("qlts_tk",g.token);admBtn()}
+function loginDlg(msg){openDlg(`<button class="x" data-close>×</button><h3>${t("login")}</h3><div class="mu">${t("loginS")}</div>
+ <div class="fld"><input type="text" id="apu" placeholder="${t("user")}" autocomplete="username" autocapitalize="off"><input type="password" id="apw" placeholder="${t("pass")}" autocomplete="current-password">
+ <label class="mu"><input type="checkbox" id="arm" checked> ${t("remember")}</label><button class="btn pri" id="alg">${t("signin")}</button><div class="mu" id="ams">${msg||""}</div></div>`);
+ const go=async()=>{const u=$("apu").value.trim(),p=$("apw").value;if(!u||!p)return;$("ams").textContent=t("checking");$("alg").disabled=true;
+  try{adminOK(await apiPost({action:"login",username:u,password:p}),$("arm").checked);importDlg()}catch(x){$("alg").disabled=false;$("ams").innerHTML='<span class="err">'+esc(x.message)+'</span>'}};
+ $("alg").onclick=go;$("apw").onkeydown=e=>{if(e.key==="Enter")go()};setTimeout(()=>$("apu").focus(),50)}
+function importDlg(){openDlg(`<button class="x" data-close>×</button><h3>${t("imp")}</h3><div class="mu">👤 ${esc(WHO)} · <a href="#" id="alo">${t("signout")}</a></div>
+ <div class="mu" style="margin-top:8px">${t("impS")}</div><label class="drop"><input type="file" id="af" accept=".xls,.xlsx" hidden><b>📄 ${t("pick")}</b><div class="mu" id="afn"></div></label>
+ <div class="fld"><button class="btn pri" id="aup" disabled>${t("upload")}</button><div class="mu" id="ams"></div></div>`);
+ let rows=null,date="";needXLSX().catch(()=>{});
+ $("alo").onclick=e=>{e.preventDefault();KEY="";WHO="";LS.set("qlts_tk",null);admBtn();closeDlg()};
+ $("af").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("afn").textContent=f.name;try{await needXLSX();const p=parseRpt(await f.arrayBuffer());rows=p.rows;date=p.date;
+  if(!rows.length)throw Error("0 "+t("rows"));$("ams").innerHTML=`${t("read")} <b>${fmt(rows.length)}</b> ${t("rows")} (${t("TK")} ${fmt(p.cnt.TK)} · ${t("CN")} ${fmt(p.cnt.CN)}) · <b>${esc(date)}</b>`;$("aup").disabled=false}
+  catch(x){rows=null;$("aup").disabled=true;$("ams").innerHTML='<span class="err">'+esc(x.message)+'</span>'}};
+ $("aup").onclick=async()=>{$("aup").disabled=true;const N=1500;
+  try{for(let i=0;i<rows.length||i===0;i+=N){$("ams").textContent=t("uploading")+" "+Math.min(i+N,rows.length)+"/"+rows.length+"…";await apiPost({action:"save",key:KEY,rows:rows.slice(i,i+N),first:i===0,date})}
+   $("ams").innerHTML=`<span class="okc">✔ ${t("done")} ${fmt(rows.length)} ${t("rows")}.</span>`;load(true)}
+  catch(x){$("aup").disabled=false;$("ams").innerHTML='<span class="err">'+esc(x.message)+'</span>';if(/hết hạn|fini/.test(x.message)){KEY="";admBtn();setTimeout(()=>loginDlg(t("sessExp")),1200)}}}}
+$("adm").onclick=()=>KEY?importDlg():loginDlg();
+function autoLogin(){const tk=LS.get("qlts_tk");if(!tk)return;
+ apiPost({action:"resume",token:tk}).then(g=>adminOK(g,true)).catch(x=>{if(/SESSION/.test(x.message))LS.set("qlts_tk",null)})}
+
+/* ---------- install as app ---------- */
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(!LS.get("tk_inst_x"))$("inst").classList.add("on")});
+$("instB").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else toast(t("iosInst"));$("inst").classList.remove("on")};
+$("instX").onclick=()=>{LS.set("tk_inst_x","1");$("inst").classList.remove("on")};
+function iosHint(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+ if(ios&&!standalone&&!LS.get("tk_inst_x")){$("instT").textContent=t("iosInst");$("instB").style.display="none";$("inst").classList.add("on")}}
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+
+applyLang();iosHint();load();autoLogin();
+if(/[?&]admin=1/.test(location.search))setTimeout(()=>$("adm").click(),300);
+</script></body></html>
