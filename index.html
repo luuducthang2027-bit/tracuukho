@@ -236,8 +236,10 @@ function importDlg(){openDlg(`<button class="x" data-close>×</button><h3>${t("i
  $("af").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("afn").textContent=f.name;try{await needXLSX();const p=parseRpt(await f.arrayBuffer());rows=p.rows;date=p.date;
   if(!rows.length)throw Error("0 "+t("rows"));$("ams").innerHTML=`${t("read")} <b>${fmt(rows.length)}</b> ${t("rows")} (${t("TK")} ${fmt(p.cnt.TK)} · ${t("CN")} ${fmt(p.cnt.CN)}) · <b>${esc(date)}</b>`;$("aup").disabled=false}
   catch(x){rows=null;$("aup").disabled=true;$("ams").innerHTML='<span class="err">'+esc(x.message)+'</span>'}};
- $("aup").onclick=async()=>{$("aup").disabled=true;const N=1500;
-  try{for(let i=0;i<rows.length||i===0;i+=N){$("ams").textContent=t("uploading")+" "+Math.min(i+N,rows.length)+"/"+rows.length+"…";await apiPost({action:"save",key:KEY,rows:rows.slice(i,i+N),first:i===0,date})}
+ $("aup").onclick=async()=>{$("aup").disabled=true;const N=1500,batch=Date.now()+"-"+Math.random().toString(36).slice(2);
+  /* nạp vào bảng tạm, đủ số dòng máy chủ mới thay bản đang dùng; rớt mạng thì thử lại gói đó 1 lần */
+  try{for(let i=0;i<rows.length;i+=N){$("ams").textContent=t("uploading")+" "+Math.min(i+N,rows.length)+"/"+rows.length+"…";const q={action:"save",key:KEY,rows:rows.slice(i,i+N),first:i===0,date,batch,off:i,last:i+N>=rows.length,total:rows.length};
+   try{await apiPost(q)}catch(x){if(!(x instanceof TypeError)||q.last)throw x;await new Promise(r=>setTimeout(r,2500));await apiPost(q)}}
    $("ams").innerHTML=`<span class="okc">✔ ${t("done")} ${fmt(rows.length)} ${t("rows")}.</span>`;load(true)}
   catch(x){$("aup").disabled=false;$("ams").innerHTML='<span class="err">'+esc(x.message)+'</span>';if(/hết hạn|fini/.test(x.message)){KEY="";admBtn();setTimeout(()=>loginDlg(t("sessExp")),1200)}}}}
 $("adm").onclick=()=>KEY?importDlg():loginDlg();
