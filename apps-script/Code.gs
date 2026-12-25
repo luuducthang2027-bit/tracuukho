@@ -40,6 +40,7 @@ function doPost(e) {
   try {
     if (b.action === 'login') return json_(Object.assign({ ok: true }, adminLogin(b.username, b.password)));
     if (b.action === 'resume') return json_(Object.assign({ ok: true }, adminResume(b.token)));
+    if (b.action === 'save' && b.batch) return json_(Object.assign({ ok: true }, saveStaged_(b)));
     if (b.action === 'save') return json_({ ok: true, n: saveReportChunk(b.rows, b.first, b.date, b.key), ver: getMeta_().ver });
     return json_({ ok: false, error: 'Unknown action' });
   } catch (x) {
@@ -118,6 +119,40 @@ function saveReportChunk(rows, first, date, key) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// Nap theo lo vao tab tam; du so dong moi thay ban dang dung. Rot mang giua chung thi du lieu cu con nguyen.
+const TMP_SHEET = 'TonKho_DangNap';
+function saveStaged_(b) {
+  needAdmin_(b.key);
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    const ss = SpreadsheetApp.getActive(), P = PropertiesService.getScriptProperties(), rows = b.rows || [];
+    let sh = ss.getSheetByName(TMP_SHEET);
+    if (b.first) {
+      if (sh) ss.deleteSheet(sh);
+      sh = ss.insertSheet(TMP_SHEET, ss.getNumSheets());
+      sh.getRange('A:F').setNumberFormat('@');
+      sh.getRange(1, 1, 1, 9).setValues([RPT_HEAD]).setFontWeight('bold').setBackground('#F26F21').setFontColor('#ffffff');
+      sh.setFrozenRows(1);
+      P.setProperty('BATCH_RPT', String(b.batch));
+    } else if (!sh || P.getProperty('BATCH_RPT') !== String(b.batch)) throw new Error('Mất lượt nạp, hãy nạp lại file. Dữ liệu cũ vẫn giữ nguyên.');
+    // vi tri ghi do trinh duyet gui (off) nen goi gui lai khong bi ghi hai lan
+    if (rows.length) sh.getRange(2 + (Number(b.off) || 0), 1, rows.length, 9).setValues(rows);
+    SpreadsheetApp.flush();
+    if (!b.last) return { n: sh.getLastRow() - 1 };
+    const n = sh.getLastRow() - 1;
+    if (!n || n !== Number(b.total)) throw new Error('Chưa đủ dòng (' + n + '/' + b.total + '), hãy nạp lại. Dữ liệu cũ vẫn giữ nguyên.');
+    const old = ss.getSheetByName(RPT_SHEET), prev = ss.getSheetByName(RPT_SHEET + '_Truoc');
+    if (prev) ss.deleteSheet(prev);
+    if (old) old.setName(RPT_SHEET + '_Truoc').hideSheet(); // giu ban ngay truoc de quay lai khi can
+    sh.setName(RPT_SHEET);
+    P.deleteProperty('BATCH_RPT');
+    if (b.date) P.setProperty('DATA_DATE_RPT', String(b.date));
+    P.setProperty('DATA_VER_RPT', String(Date.now()));
+    P.setProperty('DATA_N_RPT', String(n));
+    return { n: n, ver: getMeta_().ver };
+  } finally { lock.releaseLock(); }
 }
 
 /* ================= ADMIN = TAI KHOAN TRANG CHU ASSETHOME ================= */
